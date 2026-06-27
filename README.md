@@ -1,698 +1,1160 @@
-<!-- ╔══════════════════════════════════════════════════════════════════╗ -->
-<!-- ║    MANOSAKTHI THIYAGARAJAN  ·  GITHUB PROFILE README  v4.0      ║ -->
-<!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MANOSAKTHI T. — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #00ff41;
+  --green2: #39ff14;
+  --green-dim: #00cc33;
+  --green-dark: #003300;
+  --green-glow: rgba(0,255,65,0.18);
+  --green-glow2: rgba(57,255,20,0.35);
+  --bg: #000000;
+  --bg2: #050f05;
+  --bg3: #0a1a0a;
+  --card-bg: #020d02;
+  --border: #00ff4133;
+  --border-hot: #00ff41;
+  --text: #00cc33;
+  --text-dim: #006622;
+  --white: #e8ffe8;
+}
 
-<div align="center">
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=venom&color=0:000000,20:000d00,50:001a00,80:003300,100:00ff41&height=320&section=header&text=MANOSAKTHI%20T.&fontSize=80&fontColor=00ff41&animation=fadeIn&fontAlignY=38&desc=AI%20Engineer%20%7C%20ML%20Researcher%20%7C%20Builder%20of%20Intelligent%20Systems&descAlignY=62&descSize=15&descFontColor=39ff14&stroke=00ff41&strokeWidth=2"/>
+html { scroll-behavior: smooth; }
 
-</div>
+body {
+  background: var(--bg);
+  color: var(--green);
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: hidden;
+  position: relative;
+}
 
-<!-- MATRIX RAIN TYPING -->
-<div align="center">
+/* ── MATRIX RAIN CANVAS ── */
+#matrix-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.07;
+  pointer-events: none;
+}
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&weight=700&size=16&duration=1600&pause=400&color=00FF41&background=000000&center=true&vCenter=true&multiline=false&width=900&height=45&lines=%5BSYSTEM+BOOT%5D+Initializing+AI+Engineer+profile...;%5BLOAD%5D+B.E.+AI-DS+%E2%80%94+PACET+Pollachi+%7C+GPA+8.8%2F10+%E2%86%92+VERIFIED;%5BBUILD%5D+EmoFormer+7B+%E2%80%94+Emotional+AI+SLM+from+scratch+in+PyTorch;%5BWINS%5D+IEEE+YESIST12+Finalist+%7C+IIT+Guwahati+Top+20+%7C+6+Hackathon+Podiums;%5BSTACK%5D+Python+%7C+PyTorch+%7C+TensorFlow+%7C+OpenCV+%7C+Flask+%7C+React;%5BSTATUS%5D+OPEN+TO+FULL-TIME+ML+%2F+AI+%2F+RESEARCH+ROLES+%E2%80%94+2025;%5BREADY%5D+%3E_%)](https://git.io/typing-svg)
+/* ── SCAN LINE OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,65,0.015) 2px,
+    rgba(0,255,65,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
 
-</div>
+/* ── LAYOUT ── */
+.wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
 
-<br/>
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 80px 0 48px;
+  position: relative;
+}
 
-<div align="center">
+.hero-eyebrow {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+  animation: fadeInDown 0.6s ease both;
+}
 
-![Views](https://komarev.com/ghpvc/?username=manosakthi3112&style=flat-square&color=00ff41&label=PROFILE+VIEWS&labelColor=0a0a0a)
-&nbsp;·&nbsp;
-![Stars](https://img.shields.io/github/stars/manosakthi3112?style=flat-square&color=39ff14&labelColor=0a0a0a&logo=github&label=Total+Stars)
-&nbsp;·&nbsp;
-![GPA](https://img.shields.io/badge/GPA-8.8%2F10-00ff41?style=flat-square&labelColor=0a0a0a)
-&nbsp;·&nbsp;
-![Status](https://img.shields.io/badge/Status-HIRING_NOW-39ff14?style=flat-square&labelColor=0a0a0a)
-&nbsp;·&nbsp;
-![Location](https://img.shields.io/badge/📡_Pollachi,_Tamil_Nadu,_India-00cc33?style=flat-square&labelColor=0a0a0a)
+.hero-name {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(42px, 8vw, 88px);
+  font-weight: 900;
+  color: var(--green);
+  text-shadow:
+    0 0 20px var(--green),
+    0 0 60px rgba(0,255,65,0.4),
+    0 0 120px rgba(0,255,65,0.2);
+  letter-spacing: 6px;
+  line-height: 1;
+  animation: fadeInDown 0.7s ease 0.1s both;
+  position: relative;
+}
 
-</div>
+.hero-name::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 2px; top: 2px;
+  color: var(--green2);
+  opacity: 0;
+  animation: nameGlitch 6s infinite 2s;
+}
 
-<br/>
+@keyframes nameGlitch {
+  0%,94%,100% { opacity:0; clip-path:none; }
+  95% { opacity:0.6; clip-path:polygon(0 20%,100% 20%,100% 40%,0 40%); transform:translate(-3px,0); }
+  96% { opacity:0.6; clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%); transform:translate(3px,0); }
+  97% { opacity:0; }
+}
 
-<div align="center">
+.hero-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(13px, 2vw, 16px);
+  color: var(--green-dim);
+  margin-top: 20px;
+  letter-spacing: 2px;
+  animation: fadeInDown 0.7s ease 0.2s both;
+}
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0a0a0a?style=for-the-badge&logo=linkedin&logoColor=00ff41&color=0a0a0a)](https://www.linkedin.com/in/manosakthi-thiyagarajan-5141a51b4)
-[![GitHub](https://img.shields.io/badge/GitHub-0a0a0a?style=for-the-badge&logo=github&logoColor=00ff41)](https://github.com/manosakthi3112)
-[![Portfolio](https://img.shields.io/badge/Portfolio-0a0a0a?style=for-the-badge&logo=vercel&logoColor=00ff41)](https://manosakthi3112.github.io)
-[![LeetCode](https://img.shields.io/badge/LeetCode-0a0a0a?style=for-the-badge&logo=leetcode&logoColor=00ff41)](https://leetcode.com/u/manot6114)
-[![Gmail](https://img.shields.io/badge/Gmail-0a0a0a?style=for-the-badge&logo=gmail&logoColor=00ff41)](mailto:manot6114@gmail.com)
-[![Phone](https://img.shields.io/badge/+91_9361043465-0a0a0a?style=for-the-badge&logo=whatsapp&logoColor=00ff41)](tel:+919361043465)
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  animation: fadeInDown 0.7s ease 0.3s both;
+}
 
-</div>
+.badge {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--green-dim);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  padding: 5px 14px;
+  letter-spacing: 1.5px;
+  transition: all 0.2s;
+  cursor: default;
+}
+.badge:hover {
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: 0 0 12px var(--green-glow2);
+}
 
----
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  animation: fadeInDown 0.7s ease 0.4s both;
+}
 
-<!-- ANIMATED DIVIDER -->
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  padding: 8px 20px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.link-btn::before {
+  content: '';
+  position: absolute;
+  left: -100%; top: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,255,65,0.12), transparent);
+  transition: left 0.4s;
+}
+.link-btn:hover::before { left: 100%; }
+.link-btn:hover {
+  background: rgba(0,255,65,0.08);
+  box-shadow: 0 0 20px var(--green-glow2), inset 0 0 20px rgba(0,255,65,0.05);
+  text-shadow: 0 0 8px var(--green);
+}
 
-## `root@manosakthi:~$ cat whoami.sh`
+/* ── SECTION HEADER ── */
+.section {
+  margin-top: 72px;
+}
 
-<table>
-<tr>
-<td width="54%" valign="top">
+.section-header {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 4px;
+  margin-bottom: 6px;
+}
 
-```python
-#!/usr/bin/env python3
-# ╔══════════════════════════════════════╗
-# ║  MANOSAKTHI THIYAGARAJAN · v4.0.0   ║
-# ║  AI Engineer · ML Researcher        ║
-# ╚══════════════════════════════════════╝
+.section-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 22px;
+  color: var(--green);
+  border-left: 3px solid var(--green);
+  padding-left: 16px;
+  margin-bottom: 32px;
+  text-shadow: 0 0 12px rgba(0,255,65,0.4);
+}
 
-class ManosakthiThiyagarajan:
+/* ══════════════════════════════════
+   ANIMATED CARD
+══════════════════════════════════ */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  animation: cardFadeIn 0.6s ease both;
+}
 
-    # ─── IDENTITY ─────────────────────
-    name      = "Manosakthi Thiyagarajan"
-    codename  = "MANO-7B"
-    degree    = "B.E. AI & Data Science — PACET"
-    gpa       = "8.8 / 10  ·  2022–2025"
-    location  = "Pollachi, Tamil Nadu [🌐 Remote OK]"
-    email     = "manot6114@gmail.com"
-    phone     = "+91 9361043465"
+/* corner accents */
+.card::before, .card::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: var(--green);
+  border-style: solid;
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+  opacity: 0.6;
+}
+.card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.card::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-    # ─── ACTIVE PROCESSES ─────────────
-    current   = "Software Dev @ Mr. Intelligence Inc."
-    club_role = "Secretary, AI & DS Association"
+/* scan sweep on hover */
+.card .scan-line {
+  position: absolute;
+  top: -100%; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+}
 
-    # ─── FLAGSHIP BUILDS ──────────────
-    flagship  = {
-        "EmoFormer 7B"    : "Emotional SLM ← PyTorch [65%]",
-        "Tamil YT Pipeline": "200-video auto-gen ✅",
-        "Aura Companion"  : "Emotional AI chatbot v5.6",
-        "Email Automator" : "Bulk webinar blast engine",
+.card:hover {
+  border-color: var(--green);
+  box-shadow: 0 0 24px var(--green-glow2), 0 0 60px var(--green-glow), inset 0 0 30px rgba(0,255,65,0.03);
+  transform: translateY(-3px);
+}
+.card:hover::before, .card:hover::after {
+  width: 22px; height: 22px; opacity: 1;
+}
+.card:hover .scan-line {
+  animation: scanSweep 0.5s ease-out forwards;
+  opacity: 1;
+}
+
+@keyframes scanSweep {
+  0%   { top: -2px; }
+  100% { top: 102%; }
+}
+
+/* glitch on hover */
+.card:hover .card-title {
+  animation: glitchText 0.4s steps(2) 1;
+}
+
+@keyframes glitchText {
+  0%   { text-shadow: 2px 0 var(--green2), -2px 0 #ff003c; clip-path: polygon(0 0,100% 0,100% 33%,0 33%); }
+  33%  { text-shadow: -2px 0 var(--green2), 2px 0 #ff003c; clip-path: polygon(0 33%,100% 33%,100% 66%,0 66%); }
+  66%  { text-shadow: 2px 0 var(--green2), 0 0 transparent; clip-path: polygon(0 66%,100% 66%,100% 100%,0 100%); }
+  100% { text-shadow: 0 0 8px var(--green); clip-path: none; }
+}
+
+.card-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(0,255,65,0.4);
+}
+
+.card-label {
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.card p, .card li {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.card ul { list-style: none; padding: 0; }
+.card ul li::before { content: '▸ '; color: var(--green2); }
+
+/* stagger delays */
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.20s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.30s; }
+.card:nth-child(7) { animation-delay: 0.35s; }
+.card:nth-child(8) { animation-delay: 0.40s; }
+
+@keyframes cardFadeIn {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── GRID LAYOUTS ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background: #010801;
+  border: 1px solid var(--green-dark);
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--green-dim);
+  line-height: 1.8;
+  overflow-x: auto;
+  position: relative;
+}
+.code-block .keyword { color: #00ff41; }
+.code-block .string  { color: #39ff14; }
+.code-block .comment { color: #2a5c2a; }
+.code-block .key     { color: #00cc33; }
+
+/* ── SKILL BAR ── */
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.skill-name {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  min-width: 170px;
+}
+.skill-track {
+  flex: 1;
+  height: 6px;
+  background: var(--green-dark);
+  position: relative;
+  overflow: hidden;
+}
+.skill-fill {
+  position: absolute;
+  top: 0; left: 0; height: 100%;
+  background: linear-gradient(90deg, var(--green-dark), var(--green));
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 8px var(--green);
+}
+.skill-fill.animate { /* triggered by JS */ }
+.skill-pct {
+  font-size: 11px;
+  color: var(--text-dim);
+  min-width: 36px;
+  text-align: right;
+  font-family: 'Share Tech Mono', monospace;
+}
+.skill-tier {
+  font-size: 10px;
+  min-width: 80px;
+  color: var(--green2);
+  letter-spacing: 1px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── STATUS PILL ── */
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  letter-spacing: 1.5px;
+  font-family: 'Share Tech Mono', monospace;
+  margin: 3px 3px 3px 0;
+  transition: all 0.2s;
+}
+.pill.hot { border-color: var(--green2); color: var(--green2); }
+.pill.done { border-color: #00ff41; color: #00ff41; }
+.pill.queued { border-color: var(--text-dim); }
+
+/* ── PROGRESS BAR ── */
+.prog-wrap { margin-top: 10px; }
+.prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 5px;
+  font-family: 'Share Tech Mono', monospace;
+}
+.prog-track {
+  height: 4px;
+  background: var(--green-dark);
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-dark), var(--green));
+  width: 0;
+  transition: width 1.5s cubic-bezier(0.4,0,0.2,1) 0.3s;
+  box-shadow: 0 0 6px var(--green);
+}
+
+/* ── TAG ── */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border: 1px solid var(--green-dark);
+  color: var(--text-dim);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+.card:hover .tag {
+  border-color: #003d00;
+  color: var(--green-dim);
+}
+
+/* ── ACHIEVEMENT ROW ── */
+.ach-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--green-dark);
+  transition: background 0.2s;
+  cursor: default;
+}
+.ach-row:last-child { border-bottom: none; }
+.ach-row:hover { background: rgba(0,255,65,0.03); }
+.ach-icon { font-size: 22px; flex-shrink: 0; width: 32px; text-align: center; }
+.ach-body { flex: 1; }
+.ach-title { font-family: 'Orbitron', monospace; font-size: 12px; color: var(--green); letter-spacing: 1px; }
+.ach-sub { font-size: 11px; color: var(--text-dim); margin-top: 3px; font-family: 'Share Tech Mono', monospace; }
+.ach-date { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; flex-shrink: 0; font-family: 'Share Tech Mono', monospace; }
+
+/* ── TERMINAL HEADER ── */
+.term-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.term-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+.term-dot.r { background: #ff5f57; }
+.term-dot.y { background: #febc2e; }
+.term-dot.g { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.term-title {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-left: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 2px;
+}
+
+/* ── TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--green-dark);
+}
+.data-table td {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  padding: 10px 12px;
+  border-bottom: 1px solid #001200;
+  transition: background 0.2s;
+}
+.data-table tr:hover td { background: rgba(0,255,65,0.03); }
+
+/* ── DIVIDER ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--green-dark);
+  margin: 56px 0 0;
+  position: relative;
+}
+.divider::after {
+  content: '// ─────────────────────────────────────────';
+  position: absolute;
+  top: -9px; left: 0;
+  font-size: 10px;
+  color: var(--text-dim);
+  background: var(--bg);
+  padding-right: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 2px;
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 80px;
+  text-align: center;
+  padding: 32px 0;
+  border-top: 1px solid var(--green-dark);
+}
+.footer p {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 3px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── CURSOR BLINK ── */
+.cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInDown {
+  from { opacity:0; transform:translateY(-16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .skill-name { min-width: 120px; }
+  .skill-tier { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+
+<div class="wrapper">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-eyebrow">[ SYSTEM BOOT ] · AI ENGINEER PROFILE · v4.0.0</div>
+    <h1 class="hero-name" data-text="MANOSAKTHI T.">MANOSAKTHI T.</h1>
+    <div class="hero-sub">AI Engineer &nbsp;·&nbsp; ML Researcher &nbsp;·&nbsp; Builder of Intelligent Systems</div>
+    <div class="hero-badges">
+      <span class="badge">📡 POLLACHI, TN</span>
+      <span class="badge">🎓 B.E. AI-DS · GPA 8.8</span>
+      <span class="badge">🏆 IEEE YESIST12 FINALIST</span>
+      <span class="badge">🥇 IIT GUWAHATI TOP 20</span>
+      <span class="badge">⚡ OPEN TO ROLES NOW</span>
+    </div>
+    <div class="hero-links">
+      <a class="link-btn" href="https://www.linkedin.com/in/manosakthi-thiyagarajan-5141a51b4" target="_blank">⬡ LINKEDIN</a>
+      <a class="link-btn" href="https://github.com/manosakthi3112" target="_blank">⬡ GITHUB</a>
+      <a class="link-btn" href="https://manosakthi3112.github.io" target="_blank">⬡ PORTFOLIO</a>
+      <a class="link-btn" href="mailto:manot6114@gmail.com">⬡ EMAIL</a>
+      <a class="link-btn" href="tel:+919361043465">⬡ +91 9361043465</a>
+    </div>
+  </div>
+
+  <!-- ══ WHOAMI ══ -->
+  <div class="section">
+    <div class="section-header">> WHOAMI</div>
+    <div class="section-title">root@manosakthi:~$ cat identity.py<span class="cursor"></span></div>
+
+    <div class="grid-2">
+      <!-- Python card -->
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="term-header">
+          <div class="term-dot r"></div><div class="term-dot y"></div><div class="term-dot g"></div>
+          <span class="term-title">identity.py — PYTHON 3.12</span>
+        </div>
+        <div class="code-block">
+<span class="keyword">class</span> ManosakthiThiyagarajan:<br/><br/>
+&nbsp;&nbsp;<span class="comment"># ── IDENTITY ─────────────────────────</span><br/>
+&nbsp;&nbsp;<span class="key">name</span>      = <span class="string">"Manosakthi Thiyagarajan"</span><br/>
+&nbsp;&nbsp;<span class="key">codename</span>  = <span class="string">"MANO-7B"</span><br/>
+&nbsp;&nbsp;<span class="key">degree</span>    = <span class="string">"B.E. AI &amp; Data Science — PACET"</span><br/>
+&nbsp;&nbsp;<span class="key">gpa</span>       = <span class="string">"8.8 / 10  ·  2022–2025"</span><br/>
+&nbsp;&nbsp;<span class="key">location</span>  = <span class="string">"Pollachi, TN  [ Remote OK ]"</span><br/>
+&nbsp;&nbsp;<span class="key">email</span>     = <span class="string">"manot6114@gmail.com"</span><br/><br/>
+&nbsp;&nbsp;<span class="comment"># ── ACTIVE PROCESSES ─────────────────</span><br/>
+&nbsp;&nbsp;<span class="key">current</span>   = <span class="string">"Software Dev @ Mr. Intelligence Inc."</span><br/>
+&nbsp;&nbsp;<span class="key">club_role</span> = <span class="string">"Secretary, AI &amp; DS Association"</span><br/><br/>
+&nbsp;&nbsp;<span class="comment"># ── FLAGSHIP BUILDS ──────────────────</span><br/>
+&nbsp;&nbsp;<span class="key">flagship</span>  = {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"EmoFormer 7B"</span>: <span class="string">"Emotional SLM ← PyTorch [65%]"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Aura Companion"</span>: <span class="string">"Tamil AI chatbot v5.6"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Tamil Pipeline"</span>: <span class="string">"200-video auto-gen ✅"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="string">"Junglans IDE"</span>: <span class="string">"Local-first AI dev env"</span>,<br/>
+&nbsp;&nbsp;}<br/><br/>
+&nbsp;&nbsp;<span class="key">coffee_consumed</span> = <span class="keyword">float</span>(<span class="string">"inf"</span>)<br/>
+&nbsp;&nbsp;<span class="key">bugs_remaining</span>  = <span class="string">0</span>  <span class="comment"># allegedly</span>
+        </div>
+      </div>
+
+      <!-- Stats card -->
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-title">NEURAL LINK STATUS</div>
+        <div class="card-label">// REAL-TIME SYSTEM METRICS</div>
+        <div class="ach-row" style="border-bottom:1px solid var(--green-dark)">
+          <div class="ach-icon">🎓</div>
+          <div class="ach-body">
+            <div class="ach-title">B.E. CSE · AI &amp; DATA SCIENCE</div>
+            <div class="ach-sub">PACET Pollachi · 2025 Graduate · GPA 8.8/10</div>
+          </div>
+        </div>
+        <div class="ach-row">
+          <div class="ach-icon">🏆</div>
+          <div class="ach-body">
+            <div class="ach-title">IEEE YESIST12 — Finalist</div>
+            <div class="ach-sub">Tunisia Section · Sep 2024</div>
+          </div>
+        </div>
+        <div class="ach-row">
+          <div class="ach-icon">🥇</div>
+          <div class="ach-body">
+            <div class="ach-title">IIT Guwahati — Top 20 / 500+</div>
+            <div class="ach-sub">Convolve 3.0 · Dec 2024</div>
+          </div>
+        </div>
+        <div class="ach-row">
+          <div class="ach-icon">🏅</div>
+          <div class="ach-body">
+            <div class="ach-title">6 Hackathon Podiums · 10+ Papers</div>
+            <div class="ach-sub">IEEE Member · ISTE Member · EDC Executive</div>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <div class="card-label">// ACTIVE THREADS</div>
+          <div class="prog-wrap">
+            <div class="prog-label"><span>EmoFormer 7B (PyTorch SLM)</span><span>65%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-width="65"></div></div>
+          </div>
+          <div class="prog-wrap" style="margin-top:10px">
+            <div class="prog-label"><span>Tamil Video Pipeline</span><span>100%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-width="100"></div></div>
+          </div>
+          <div class="prog-wrap" style="margin-top:10px">
+            <div class="prog-label"><span>MrIntel Ops</span><span>LIVE</span></div>
+            <div class="prog-track"><div class="prog-fill" data-width="100"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ EDUCATION ══ -->
+  <div class="section">
+    <div class="section-header">> EDUCATION</div>
+    <div class="section-title">root@manosakthi:~$ cat education.log</div>
+    <div class="card">
+      <div class="scan-line"></div>
+      <div class="card-title">P.A. COLLEGE OF ENGINEERING AND TECHNOLOGY</div>
+      <div class="card-label">// POLLACHI, TAMIL NADU</div>
+      <p style="color:var(--green);font-size:14px;margin-bottom:6px;">B.E. Computer Science and Engineering (AI &amp; Data Science)</p>
+      <p style="color:var(--text-dim);font-size:12px;margin-bottom:18px;">Jun 2022 — Apr 2025 &nbsp;·&nbsp; <span style="color:var(--green)">GPA 8.8 / 10</span></p>
+      <div class="prog-wrap">
+        <div class="prog-label"><span>PROGRAMME COMPLETION</span><span>100% · ✅ GRADUATED</span></div>
+        <div class="prog-track"><div class="prog-fill" data-width="100"></div></div>
+      </div>
+      <div class="tags">
+        <span class="pill done">SECRETARY — AI &amp; DS ASSOCIATION</span>
+        <span class="pill done">IEEE MEMBER</span>
+        <span class="pill done">ISTE MEMBER</span>
+        <span class="pill done">EDC EXECUTIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <div class="section">
+    <div class="section-header">> WORK EXPERIENCE</div>
+    <div class="section-title">root@manosakthi:~$ ps aux | grep internship</div>
+    <div class="grid-3">
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">APR – MAY 2025</div>
+        <div class="card-title">ROBOTICS &amp; AI INTERN</div>
+        <p style="color:var(--green-dim);font-size:12px;margin-bottom:14px;">iHub School of Learning, Coimbatore</p>
+        <ul>
+          <li>Sensor integration for robotic control via Python + ROS</li>
+          <li>Object detection &amp; obstacle avoidance with PyTorch</li>
+          <li>Edge-ready CV system with OpenCV + custom CNN</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">ROS</span><span class="tag">OpenCV</span><span class="tag">PyTorch</span><span class="tag">Edge AI</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">OCT – NOV 2024</div>
+        <div class="card-title">ML INTERN</div>
+        <p style="color:var(--green-dim);font-size:12px;margin-bottom:14px;">Live Stream Technologies, Coimbatore</p>
+        <ul>
+          <li>CNN + LSTM pipelines for classification &amp; forecasting</li>
+          <li>NLP text analysis via HuggingFace Transformers</li>
+          <li>Hyperparameter tuning with scikit-learn + Optuna</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">NLP</span><span class="tag">HuggingFace</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">JUN – JUL 2024</div>
+        <div class="card-title">DATA SCIENCE INTERN</div>
+        <p style="color:var(--green-dim);font-size:12px;margin-bottom:14px;">Neha Solutions, Pollachi</p>
+        <ul>
+          <li>ETL data pipelines with Pandas + NumPy</li>
+          <li>Interactive dashboards with Matplotlib + Seaborn</li>
+          <li>Predictive ML + SQL for business forecasting</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">MySQL</span><span class="tag">scikit-learn</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ SKILL MATRIX ══ -->
+  <div class="section">
+    <div class="section-header">> SKILL MATRIX</div>
+    <div class="section-title">root@manosakthi:~$ cat skill_matrix.dat</div>
+    <div class="card" id="skill-card">
+      <div class="scan-line"></div>
+      <div class="card-title">NEURAL COMPETENCY MATRIX · v2025.06</div>
+      <div class="card-label">// THROUGHPUT BENCHMARKS</div>
+      <br/>
+      <div class="skill-row"><span class="skill-name">Python / Flask</span><div class="skill-track"><div class="skill-fill" data-width="95"></div></div><span class="skill-pct">95%</span><span class="skill-tier">🟢 EXPERT</span></div>
+      <div class="skill-row"><span class="skill-name">ML / Deep Learning</span><div class="skill-track"><div class="skill-fill" data-width="92"></div></div><span class="skill-pct">92%</span><span class="skill-tier">🟢 EXPERT</span></div>
+      <div class="skill-row"><span class="skill-name">Data Analysis</span><div class="skill-track"><div class="skill-fill" data-width="90"></div></div><span class="skill-pct">90%</span><span class="skill-tier">🟢 EXPERT</span></div>
+      <div class="skill-row"><span class="skill-name">PyTorch</span><div class="skill-track"><div class="skill-fill" data-width="88"></div></div><span class="skill-pct">88%</span><span class="skill-tier">🟡 ADVANCED</span></div>
+      <div class="skill-row"><span class="skill-name">Computer Vision</span><div class="skill-track"><div class="skill-fill" data-width="88"></div></div><span class="skill-pct">88%</span><span class="skill-tier">🟡 ADVANCED</span></div>
+      <div class="skill-row"><span class="skill-name">NLP / Transformers</span><div class="skill-track"><div class="skill-fill" data-width="85"></div></div><span class="skill-pct">85%</span><span class="skill-tier">🟡 ADVANCED</span></div>
+      <div class="skill-row"><span class="skill-name">LSTM / FinTech</span><div class="skill-track"><div class="skill-fill" data-width="80"></div></div><span class="skill-pct">80%</span><span class="skill-tier">🟡 ADVANCED</span></div>
+      <div class="skill-row"><span class="skill-name">React / Frontend</span><div class="skill-track"><div class="skill-fill" data-width="73"></div></div><span class="skill-pct">73%</span><span class="skill-tier">🔵 PROFICIENT</span></div>
+      <div class="skill-row"><span class="skill-name">MySQL / MongoDB</span><div class="skill-track"><div class="skill-fill" data-width="78"></div></div><span class="skill-pct">78%</span><span class="skill-tier">🔵 PROFICIENT</span></div>
+      <div class="skill-row"><span class="skill-name">ROS / Robotics</span><div class="skill-track"><div class="skill-fill" data-width="68"></div></div><span class="skill-pct">68%</span><span class="skill-tier">🔵 PROFICIENT</span></div>
+      <div class="skill-row"><span class="skill-name">Electron / Desktop</span><div class="skill-track"><div class="skill-fill" data-width="65"></div></div><span class="skill-pct">65%</span><span class="skill-tier">🔵 PROFICIENT</span></div>
+      <div class="skill-row"><span class="skill-name">AR/VR / Unity</span><div class="skill-track"><div class="skill-fill" data-width="58"></div></div><span class="skill-pct">58%</span><span class="skill-tier">🔶 TRAINING</span></div>
+      <div class="skill-row"><span class="skill-name">Cloud / DevOps</span><div class="skill-track"><div class="skill-fill" data-width="55"></div></div><span class="skill-pct">55%</span><span class="skill-tier">🔶 TRAINING</span></div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ PROJECTS ══ -->
+  <div class="section">
+    <div class="section-header">> FEATURED PROJECTS</div>
+    <div class="section-title">root@manosakthi:~$ ls -la projects/ --sort=impact</div>
+    <div class="grid-auto">
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">EMOTIONAL AI · PYTORCH</div>
+        <div class="card-title">⚡ EMOFORMER 7B</div>
+        <div style="margin-bottom:12px">
+          <span class="pill hot">ACTIVE BUILD</span>
+          <span class="pill hot">65% COMPLETE</span>
+        </div>
+        <ul>
+          <li>7B-parameter transformer with emotional state encoding</li>
+          <li>Mood-shifting + multi-turn memory architecture</li>
+          <li>Latent emotional trajectory modelling</li>
+          <li>Built from scratch in PyTorch — no base model</li>
+        </ul>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">Custom Arch</span><span class="tag">Python</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">TAMIL NLP · GRAPH-RAG</div>
+        <div class="card-title">🌸 AURA COMPANION v5.6</div>
+        <div style="margin-bottom:12px">
+          <span class="pill hot">LIVE</span>
+          <span class="pill hot">v5.6</span>
+        </div>
+        <ul>
+          <li>Tamil/Tanglish emotional support chatbot</li>
+          <li>Graph-RAG + CAG pipeline over BlenderBot-400M</li>
+          <li>FAISS + TF-IDF + SQLite retrieval — Kaggle GPU</li>
+          <li>Zero external API dependency</li>
+        </ul>
+        <div class="tags"><span class="tag">BlenderBot</span><span class="tag">Graph-RAG</span><span class="tag">FAISS</span><span class="tag">SQLite</span><span class="tag">Kaggle</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">AUTOMATION · GITHUB ACTIONS</div>
+        <div class="card-title">🎬 TAMIL YT PIPELINE</div>
+        <div style="margin-bottom:12px">
+          <span class="pill done">✅ SHIPPED</span>
+          <span class="pill done">200 VIDEOS</span>
+        </div>
+        <ul>
+          <li>Dynamic LLM scripting via OpenRouter free models</li>
+          <li>ta-IN-PallaviNeural Microsoft Neural TTS</li>
+          <li>Ken Burns effects + FFmpeg blur-pad Shorts pipeline</li>
+          <li>Daily scheduled via GitHub Actions</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FFmpeg</span><span class="tag">MoviePy</span><span class="tag">OpenRouter</span><span class="tag">GH Actions</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">AI-NATIVE IDE · LOCAL FIRST</div>
+        <div class="card-title">💻 JUNGLANS IDE</div>
+        <div style="margin-bottom:12px">
+          <span class="pill hot">IN PROGRESS</span>
+        </div>
+        <ul>
+          <li>AI-native local-first IDE powered by Ollama</li>
+          <li>Multi-agent pipeline architecture</li>
+          <li>JunglansNS Tracker VS Code extension (TypeScript)</li>
+          <li>Privacy-first competitor to VS Code</li>
+        </ul>
+        <div class="tags"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">Ollama</span><span class="tag">TypeScript</span><span class="tag">Multi-Agent</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">COMPUTER VISION · MEDICAL AI</div>
+        <div class="card-title">👁️ RETINOBLASTOMA DETECTOR</div>
+        <div style="margin-bottom:12px">
+          <span class="pill done">PUBLISHED</span>
+        </div>
+        <ul>
+          <li>Early-stage retinal cancer detection system</li>
+          <li>3-layer preprocessing + EfficientNetV2-M backbone</li>
+          <li>Grad-CAM heatmaps for explainability</li>
+          <li>Flask web deployment</li>
+        </ul>
+        <div class="tags"><span class="tag">TensorFlow</span><span class="tag">EfficientNetV2-M</span><span class="tag">Grad-CAM</span><span class="tag">Flask</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">BIOMETRICS · IEEE PAPER</div>
+        <div class="card-title">🔐 ANTI-SPOOFING SYSTEM</div>
+        <div style="margin-bottom:12px">
+          <span class="pill done">IEEE SUBMITTED</span>
+          <span class="pill done">FYP</span>
+        </div>
+        <ul>
+          <li>3-stage liveness detection pipeline</li>
+          <li>MobileNetV3 → ForensicNet → temporal motion</li>
+          <li>Dual-branch architecture for anti-spoofing</li>
+          <li>IEEE paper + full thesis submitted</li>
+        </ul>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">OpenCV</span><span class="tag">ForensicNet</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">FINTECH · TIME-SERIES</div>
+        <div class="card-title">📈 STOCK PREDICTION LSTM</div>
+        <div style="margin-bottom:12px">
+          <span class="pill">FINTECH</span>
+        </div>
+        <ul>
+          <li>LSTM + Transformer hybrid model</li>
+          <li>FinBERT sentiment + yfinance / Google News RSS</li>
+          <li>Kelly criterion position sizing</li>
+          <li>Walk-forward backtesting — zero mandatory API keys</li>
+        </ul>
+        <div class="tags"><span class="tag">LSTM</span><span class="tag">FinBERT</span><span class="tag">yfinance</span><span class="tag">TensorFlow</span><span class="tag">Pandas</span></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-label">CYBERSECURITY · SOC / VAPT / GRC</div>
+        <div class="card-title">🛡️ AI SECURITY AUDIT TOOL</div>
+        <div style="margin-bottom:12px">
+          <span class="pill hot">BUILT</span>
+        </div>
+        <ul>
+          <li>React + FastAPI architecture</li>
+          <li>Automated SOC / VAPT / GRC analysis</li>
+          <li>AI-powered threat modelling pipeline</li>
+          <li>Full README + deployment docs</li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Security AI</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ ACHIEVEMENTS ══ -->
+  <div class="section">
+    <div class="section-header">> ACHIEVEMENTS</div>
+    <div class="section-title">root@manosakthi:~$ sudo cat /etc/achievements</div>
+    <div class="card">
+      <div class="scan-line"></div>
+      <div class="card-title">COMBAT RECORD</div>
+      <div class="card-label">// VERIFIED WINS · RANKED BY IMPACT</div>
+      <br/>
+      <div class="ach-row">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-body">
+          <div class="ach-title">IEEE YESIST12 — Finalist</div>
+          <div class="ach-sub">Tunisia Section · International Competition</div>
+        </div>
+        <div class="ach-date">SEP 2024</div>
+      </div>
+      <div class="ach-row">
+        <div class="ach-icon">🥇</div>
+        <div class="ach-body">
+          <div class="ach-title">Convolve 3.0 · IIT Guwahati — Top 20 / 500+</div>
+          <div class="ach-sub">National-level Hackathon</div>
+        </div>
+        <div class="ach-date">DEC 2024</div>
+      </div>
+      <div class="ach-row">
+        <div class="ach-icon">🥈</div>
+        <div class="ach-body">
+          <div class="ach-title">Code Fusion 2.0 — Top 16 / 500+</div>
+          <div class="ach-sub">University Institute of Engineering, Chandigarh</div>
+        </div>
+        <div class="ach-date">JAN 2025</div>
+      </div>
+      <div class="ach-row">
+        <div class="ach-icon">🏅</div>
+        <div class="ach-body">
+          <div class="ach-title">Hackfest 2.0 — Finalist</div>
+          <div class="ach-sub">CMR College of Engineering</div>
+        </div>
+        <div class="ach-date">FEB 2025</div>
+      </div>
+      <div class="ach-row">
+        <div class="ach-icon">🏅</div>
+        <div class="ach-body">
+          <div class="ach-title">H! Hacks 2.0 — Finalist · Anna University</div>
+          <div class="ach-sub">Regional Hackathon</div>
+        </div>
+        <div class="ach-date">FEB 2025</div>
+      </div>
+      <div class="ach-row">
+        <div class="ach-icon">🥇</div>
+        <div class="ach-body">
+          <div class="ach-title">1st Prize — Paper Presentation</div>
+          <div class="ach-sub">KPR Institute of Engineering</div>
+        </div>
+        <div class="ach-date">NOV 2022</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ LEADERSHIP ══ -->
+  <div class="section">
+    <div class="section-header">> LEADERSHIP</div>
+    <div class="section-title">root@manosakthi:~$ whoami --roles</div>
+    <div class="card">
+      <div class="scan-line"></div>
+      <div class="card-title">COMMAND STRUCTURE</div>
+      <div class="card-label">// ORGANIZATIONAL ROLES</div>
+      <br/>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ROLE</th>
+            <th>ORGANIZATION</th>
+            <th>DURATION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--green)">Secretary</td>
+            <td>Association of Artificial Intelligence and Data Science, PACET</td>
+            <td>Jul 2024 – Apr 2025</td>
+          </tr>
+          <tr>
+            <td style="color:var(--green)">Additional Secretary</td>
+            <td>Association of Science and Humanities, PACET</td>
+            <td>Jul 2022 – May 2023</td>
+          </tr>
+          <tr>
+            <td style="color:var(--green)">Executive Member</td>
+            <td>Association of CSE / ISTE / EDC</td>
+            <td>2022 – 2024</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ MISSION BOARD ══ -->
+  <div class="section">
+    <div class="section-header">> MISSION BOARD</div>
+    <div class="section-title">root@manosakthi:~$ cat mission_board_2025.cfg</div>
+    <div class="grid-2">
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-title">COMPLETED OBJECTIVES</div>
+        <div class="card-label">// EXIT CODE 0</div>
+        <br/>
+        <div class="ach-row"><div class="ach-icon">✅</div><div class="ach-body"><div class="ach-title">B.E. CSE Graduated · GPA 8.8</div></div><div class="ach-date">[EXIT 0]</div></div>
+        <div class="ach-row"><div class="ach-icon">✅</div><div class="ach-body"><div class="ach-title">3 Internships Completed</div></div><div class="ach-date">[EXIT 0]</div></div>
+        <div class="ach-row"><div class="ach-icon">✅</div><div class="ach-body"><div class="ach-title">IEEE YESIST12 Finalist</div></div><div class="ach-date">[EXIT 0]</div></div>
+        <div class="ach-row"><div class="ach-icon">✅</div><div class="ach-body"><div class="ach-title">IIT Guwahati — Top 20</div></div><div class="ach-date">[EXIT 0]</div></div>
+        <div class="ach-row"><div class="ach-icon">✅</div><div class="ach-body"><div class="ach-title">Anti-Spoofing FYP + IEEE Paper</div></div><div class="ach-date">[EXIT 0]</div></div>
+        <div class="ach-row"><div class="ach-icon">✅</div><div class="ach-body"><div class="ach-title">Tamil Pipeline — 200 Videos</div></div><div class="ach-date">[EXIT 0]</div></div>
+      </div>
+
+      <div class="card">
+        <div class="scan-line"></div>
+        <div class="card-title">QUEUED OBJECTIVES</div>
+        <div class="card-label">// PENDING THREADS</div>
+        <br/>
+        <div class="ach-row"><div class="ach-icon">🔄</div><div class="ach-body"><div class="ach-title">EmoFormer 7B (PyTorch SLM)</div><div class="ach-sub">PID 1337 · 65% done</div></div><div class="ach-date">IN PROGRESS</div></div>
+        <div class="ach-row"><div class="ach-icon">🔜</div><div class="ach-body"><div class="ach-title">Deploy 3 AI Projects to Production</div></div><div class="ach-date">Q2 2025</div></div>
+        <div class="ach-row"><div class="ach-icon">🔜</div><div class="ach-body"><div class="ach-title">AWS / GCP Cloud Certification</div></div><div class="ach-date">Q3 2025</div></div>
+        <div class="ach-row"><div class="ach-icon">🔜</div><div class="ach-body"><div class="ach-title">Publish EmoAI Research Paper</div></div><div class="ach-date">Q3 2025</div></div>
+        <div class="ach-row"><div class="ach-icon">🔜</div><div class="ach-body"><div class="ach-title">Open-Source Contributions ×3</div></div><div class="ach-date">Q4 2025</div></div>
+        <div class="ach-row"><div class="ach-icon">🟢</div><div class="ach-body"><div class="ach-title">Full-Time ML / AI / Research Role</div></div><div class="ach-date" style="color:var(--green)">ACCEPTING</div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ══ CONNECT ══ -->
+  <div class="section">
+    <div class="section-header">> CONNECT</div>
+    <div class="section-title">root@manosakthi:~$ nc -l 9001 # open for collaboration</div>
+    <div class="card">
+      <div class="scan-line"></div>
+      <div class="card-title">ACCEPTING CONNECTIONS ON</div>
+      <div class="card-label">// OPEN COLLABORATION PORTS</div>
+      <br/>
+      <div class="grid-2" style="gap:10px;margin-bottom:24px;">
+        <div><span style="color:var(--green2)">▸</span> AI / ML / Deep Learning Research</div>
+        <div><span style="color:var(--green2)">▸</span> Small Language Models &amp; Emotional AI</div>
+        <div><span style="color:var(--green2)">▸</span> FinTech, LSTM &amp; Stock Prediction</div>
+        <div><span style="color:var(--green2)">▸</span> Robotics, ROS &amp; Computer Vision</div>
+        <div><span style="color:var(--green2)">▸</span> Python APIs &amp; Full-Stack Web Apps</div>
+        <div><span style="color:var(--green2)">▸</span> Research Papers &amp; IEEE Publications</div>
+      </div>
+      <div class="hero-links" style="justify-content:flex-start;flex-wrap:wrap;">
+        <a class="link-btn" href="https://www.linkedin.com/in/manosakthi-thiyagarajan-5141a51b4" target="_blank">⬡ LINKEDIN</a>
+        <a class="link-btn" href="https://manosakthi3112.github.io" target="_blank">⬡ PORTFOLIO</a>
+        <a class="link-btn" href="mailto:manot6114@gmail.com">⬡ EMAIL</a>
+        <a class="link-btn" href="https://github.com/manosakthi3112" target="_blank">⬡ GITHUB</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <p>[ SESSION TERMINATED ] &nbsp;·&nbsp; MANOSAKTHI THIYAGARAJAN &nbsp;·&nbsp; AI ENGINEER &nbsp;·&nbsp; 2025</p>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+/* ══ MATRIX RAIN ══ */
+(function(){
+  const c = document.getElementById('matrix-canvas');
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ01アイウエオ10ABCDEF<>[]{}|';
+  const cols = Math.floor(window.innerWidth / 16);
+  const drops = Array(cols).fill(1);
+  setInterval(() => {
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0,0,c.width,c.height);
+    ctx.fillStyle = '#00ff41';
+    ctx.font = '14px Share Tech Mono';
+    drops.forEach((y,i)=>{
+      const ch = chars[Math.floor(Math.random()*chars.length)];
+      ctx.fillText(ch, i*16, y*16);
+      if(y*16 > c.height && Math.random()>0.975) drops[i]=0;
+      drops[i]++;
+    });
+  }, 45);
+})();
+
+/* ══ SKILL BAR ANIMATION ON SCROLL ══ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.querySelectorAll('.skill-fill, .prog-fill').forEach(bar => {
+        const w = bar.dataset.width;
+        setTimeout(()=>{ bar.style.width = w + '%'; }, 100);
+      });
+      observer.unobserve(entry.target);
     }
-
-    # ─── NEURAL STACK ─────────────────
-    core_skills = {
-        "Deep Learning"  : "████████████ EXPERT",
-        "PyTorch"        : "████████████ EXPERT",
-        "Computer Vision": "██████████░░ ADVANCED",
-        "NLP / LLMs"     : "██████████░░ ADVANCED",
-        "Flask APIs"     : "██████████░░ ADVANCED",
-        "FinTech / LSTM" : "█████████░░░ ADVANCED",
-    }
-
-    uptime          = "24/7"
-    coffee_consumed = float("inf")
-    bugs_remaining  = 0  # allegedly
-```
-
-</td>
-<td width="46%" valign="top">
-
-```
-╔══════════════════════════════════════╗
-║  ██  NEURAL LINK ACTIVE             ║
-║  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░       ║
-╠══════════════════════════════════════╣
-║                                      ║
-║  🎓  B.E. CSE · AI-DS · GPA 8.8    ║
-║  🏛️  PACET Pollachi · 2025 Grad     ║
-║                                      ║
-╠══ [ COMBAT RECORD ] ════════════════╣
-║  🏆  IEEE YESIST12  — Finalist      ║
-║  🥇  IIT Guwahati  — Top 20/500+   ║
-║  🥈  Code Fusion 2.0 — Top 16      ║
-║  🏅  Hackfest 2.0 — Finalist       ║
-║  🏅  H! Hacks 2.0 — Finalist      ║
-║  🏅  6 Hackathon Podiums Total     ║
-║  📝  10+ Paper Presentations       ║
-╠══ [ ACTIVE THREADS ] ══════════════╣
-║  ▶  EmoFormer 7B    [65%] ██████░  ║
-║  ▶  Tamil Pipeline  [100%] DONE ✅  ║
-║  ▶  MrIntel Ops     [LIVE] ████████ ║
-╠══ [ QUERY ME ] ════════════════════╣
-║  ⚡  Deep Learning · NLP · CV      ║
-║  ⚡  SLMs · Flask · ROS            ║
-║  ⚡  Mutual Funds · Equity         ║
-╠══ [ SYSTEM NOTE ] ═════════════════╣
-║  I train models AND mutual funds   ║
-║  with equal obsession.             ║
-╚══════════════════════════════════════╝
-```
-
-</td>
-</tr>
-</table>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%">
-
----
-
-<br/>
-
-## 🎓 &nbsp;`> cat education.log`
-
-<div align="center">
-
-```
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                                                                              ║
-║   🏛️   P.A. COLLEGE OF ENGINEERING AND TECHNOLOGY  ·  Pollachi, TN          ║
-║   ─────────────────────────────────────────────────────────────────────────  ║
-║   📡  B.E.  Computer Science and Engineering (AI & Data Science)             ║
-║   📅  Jun 2022 ─────────────────────────────── Apr 2025  ✅  GRADUATED       ║
-║              [████████████████████████████████] 100%  //  BOOT COMPLETE      ║
-║                                                                              ║
-║   🎯  GPA: 8.8 / 10  ·  RANK: TOP TIER                                      ║
-║   🏅  Secretary — Association of Artificial Intelligence and Data Science    ║
-║   ⚡  IEEE Member  ·  ISTE Member  ·  EDC Executive                          ║
-║                                                                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-```
-
-</div>
-
----
-
-<br/>
-
-## 💼 &nbsp;`> ps aux | grep internship`
-
-<details open>
-<summary><b>🤖 &nbsp;Robotics &amp; AI Intern — iHub School of Learning, Coimbatore</b> &nbsp;<code>Apr – May 2025</code></summary>
-<br/>
-
-> *Built AI-powered robotic systems with real sensor integration and edge-ready vision pipelines*
-
-| Area | Technology | Outcome |
-|:---|:---|:---|
-| 🔧 Sensor integration for robotic control | Python + ROS | Real-time actuation pipeline |
-| 🧠 Object detection + obstacle avoidance | PyTorch + Deep Learning | Edge-ready CV system |
-| 👁️ Robotic vision module | OpenCV + custom CNN | Live inference loop |
-
-`Python` `ROS` `OpenCV` `PyTorch` `Sensor Fusion` `Edge AI`
-
-</details>
-
-<br/>
-
-<details open>
-<summary><b>🧠 &nbsp;Machine Learning Intern — Live Stream Technologies, Coimbatore</b> &nbsp;<code>Oct – Nov 2024</code></summary>
-<br/>
-
-> *Production-grade ML across image classification and time-series forecasting domains*
-
-| Area | Technology | Outcome |
-|:---|:---|:---|
-| 📷 CNN + LSTM pipelines | TensorFlow / PyTorch | End-to-end classification + forecasting |
-| 💬 NLP text analysis | HuggingFace Transformers | Real-world NLP production pipeline |
-| ⚡ Hyperparameter tuning | scikit-learn + Optuna | Measurable accuracy uplift |
-
-`TensorFlow` `PyTorch` `CNN` `LSTM` `NLP` `scikit-learn` `HuggingFace`
-
-</details>
-
-<br/>
-
-<details open>
-<summary><b>📊 &nbsp;Data Science Intern — Neha Solutions, Pollachi</b> &nbsp;<code>Jun – Jul 2024</code></summary>
-<br/>
-
-> *End-to-end data pipelines, dashboards, and predictive modelling for business forecasting*
-
-| Area | Technology | Outcome |
-|:---|:---|:---|
-| 🐍 ETL data pipelines | Pandas + NumPy | Clean, analytics-ready datasets |
-| 📊 Interactive dashboards | Matplotlib + Seaborn | Stakeholder-facing reporting |
-| 🗄️ Predictive ML + SQL | scikit-learn + MySQL | Business forecasting models |
-
-`Python` `Pandas` `Matplotlib` `Seaborn` `MySQL` `scikit-learn`
-
-</details>
-
----
-
-<br/>
-
-## 🛠️ &nbsp;`> lsmod | grep arsenal`
-
-<div align="center">
-
-**[ LANGUAGES ]**
-
-![Python](https://img.shields.io/badge/Python-0a0a0a?style=for-the-badge&logo=python&logoColor=00ff41)
-![C](https://img.shields.io/badge/C-0a0a0a?style=for-the-badge&logo=c&logoColor=00ff41)
-![Java](https://img.shields.io/badge/Java-0a0a0a?style=for-the-badge&logo=openjdk&logoColor=00ff41)
-![JavaScript](https://img.shields.io/badge/JavaScript-0a0a0a?style=for-the-badge&logo=javascript&logoColor=00ff41)
-![TypeScript](https://img.shields.io/badge/TypeScript-0a0a0a?style=for-the-badge&logo=typescript&logoColor=00ff41)
-![HTML5](https://img.shields.io/badge/HTML5-0a0a0a?style=for-the-badge&logo=html5&logoColor=00ff41)
-![CSS3](https://img.shields.io/badge/CSS3-0a0a0a?style=for-the-badge&logo=css3&logoColor=00ff41)
-
-**[ AI · ML · DL CORE ]**
-
-![PyTorch](https://img.shields.io/badge/PyTorch-0a0a0a?style=for-the-badge&logo=pytorch&logoColor=00ff41)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-0a0a0a?style=for-the-badge&logo=tensorflow&logoColor=00ff41)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-0a0a0a?style=for-the-badge&logo=huggingface&logoColor=00ff41)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-0a0a0a?style=for-the-badge&logo=scikit-learn&logoColor=00ff41)
-![OpenCV](https://img.shields.io/badge/OpenCV-0a0a0a?style=for-the-badge&logo=opencv&logoColor=00ff41)
-![NumPy](https://img.shields.io/badge/NumPy-0a0a0a?style=for-the-badge&logo=numpy&logoColor=00ff41)
-![Pandas](https://img.shields.io/badge/Pandas-0a0a0a?style=for-the-badge&logo=pandas&logoColor=00ff41)
-![LangChain](https://img.shields.io/badge/LangChain-0a0a0a?style=for-the-badge&logo=chainlink&logoColor=00ff41)
-![FAISS](https://img.shields.io/badge/FAISS-0a0a0a?style=for-the-badge&logo=meta&logoColor=00ff41)
-
-**[ FRAMEWORKS · RUNTIME ]**
-
-![Flask](https://img.shields.io/badge/Flask-0a0a0a?style=for-the-badge&logo=flask&logoColor=00ff41)
-![React](https://img.shields.io/badge/React-0a0a0a?style=for-the-badge&logo=react&logoColor=00ff41)
-![Electron](https://img.shields.io/badge/Electron-0a0a0a?style=for-the-badge&logo=electron&logoColor=00ff41)
-![Node.js](https://img.shields.io/badge/Node.js-0a0a0a?style=for-the-badge&logo=nodedotjs&logoColor=00ff41)
-![ROS](https://img.shields.io/badge/ROS-0a0a0a?style=for-the-badge&logo=ros&logoColor=00ff41)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-0a0a0a?style=for-the-badge&logo=ffmpeg&logoColor=00ff41)
-![Ollama](https://img.shields.io/badge/Ollama-0a0a0a?style=for-the-badge&logo=ollama&logoColor=00ff41)
-
-**[ DATABASE · DEVOPS · CLOUD ]**
-
-![MySQL](https://img.shields.io/badge/MySQL-0a0a0a?style=for-the-badge&logo=mysql&logoColor=00ff41)
-![MongoDB](https://img.shields.io/badge/MongoDB-0a0a0a?style=for-the-badge&logo=mongodb&logoColor=00ff41)
-![SQLite](https://img.shields.io/badge/SQLite-0a0a0a?style=for-the-badge&logo=sqlite&logoColor=00ff41)
-![Git](https://img.shields.io/badge/Git-0a0a0a?style=for-the-badge&logo=git&logoColor=00ff41)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-0a0a0a?style=for-the-badge&logo=github-actions&logoColor=00ff41)
-![Kaggle](https://img.shields.io/badge/Kaggle-0a0a0a?style=for-the-badge&logo=kaggle&logoColor=00ff41)
-![VS Code](https://img.shields.io/badge/VS_Code-0a0a0a?style=for-the-badge&logo=visual-studio-code&logoColor=00ff41)
-
-</div>
-
----
-
-<br/>
-
-## 📊 &nbsp;`> cat skill_matrix.dat`
-
-<div align="center">
-
-```
-  ╔══════════════════════════════════════════════════════════════════════════╗
-  ║             //  NEURAL COMPETENCY MATRIX  ·  v2025.06  //               ║
-  ╠═════════════════════════╦══════════════════════════════╦═════════════════╣
-  ║  MODULE                 ║  THROUGHPUT BAR              ║  TIER           ║
-  ╠═════════════════════════╬══════════════════════════════╬═════════════════╣
-  ║  Python / Flask         ║  ████████████████████  95%  ║  🟢 EXPERT      ║
-  ║  ML / Deep Learning     ║  ███████████████████░  92%  ║  🟢 EXPERT      ║
-  ║  Data Analysis          ║  ███████████████████░  90%  ║  🟢 EXPERT      ║
-  ║  PyTorch                ║  ██████████████████░░  88%  ║  🟡 ADVANCED    ║
-  ║  Computer Vision        ║  ██████████████████░░  88%  ║  🟡 ADVANCED    ║
-  ║  NLP / Transformers     ║  █████████████████░░░  85%  ║  🟡 ADVANCED    ║
-  ║  LSTM / FinTech         ║  ████████████████░░░░  80%  ║  🟡 ADVANCED    ║
-  ║  React / Frontend       ║  ███████████████░░░░░  73%  ║  🔵 PROFICIENT  ║
-  ║  MySQL / MongoDB        ║  ████████████████░░░░  78%  ║  🔵 PROFICIENT  ║
-  ║  ROS / Robotics         ║  ██████████████░░░░░░  68%  ║  🔵 PROFICIENT  ║
-  ║  Electron / Desktop     ║  █████████████░░░░░░░  65%  ║  🔵 PROFICIENT  ║
-  ║  AR/VR / Unity          ║  ████████████░░░░░░░░  58%  ║  🔶 TRAINING    ║
-  ║  Cloud / DevOps         ║  ███████████░░░░░░░░░  55%  ║  🔶 TRAINING    ║
-  ╚═════════════════════════╩══════════════════════════════╩═════════════════╝
-```
-
-</div>
-
----
-
-<br/>
-
-<!-- ANIMATED DIVIDER -->
-<img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="400" align="center"/>
-
-## 🚀 &nbsp;`> ls -la projects/ --sort=impact`
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### ⚡ EmoFormer 7B
-![Active](https://img.shields.io/badge/STATUS-ACTIVE_BUILD-00ff41?style=flat-square&labelColor=0a0a0a)
-![Progress](https://img.shields.io/badge/PROGRESS-65%25-ffaa00?style=flat-square&labelColor=0a0a0a)
-
-**Emotional AI SLM — built from scratch in PyTorch**
-- 7B-parameter transformer with emotional state encoding
-- Mood-shifting + multi-turn memory architecture
-- Latent emotional trajectory modelling
-
-`PyTorch` `Transformers` `Python` `Custom Architecture`
-
----
-
-### 🌸 Aura — Tamil Emotional Companion
-![v5.6](https://img.shields.io/badge/VERSION-v5.6-00ff41?style=flat-square&labelColor=0a0a0a)
-
-**Graph-RAG + CAG pipeline · BlenderBot-400M**
-- Tamil/Tanglish emotional support chatbot
-- FAISS + TF-IDF + SQLite retrieval pipeline
-- Kaggle GPU optimised · zero external API
-
-`BlenderBot` `Graph-RAG` `FAISS` `SQLite` `Kaggle`
-
----
-
-### 🎬 Tamil YouTube Video Pipeline
-![Done](https://img.shields.io/badge/STATUS-✅_SHIPPED-39ff14?style=flat-square&labelColor=0a0a0a)
-
-**200-video automated pipeline via GitHub Actions**
-- Dynamic LLM scripting via OpenRouter API
-- ta-IN-PallaviNeural Microsoft Neural TTS
-- YouTube Shorts via FFmpeg Ken Burns + blur-pad
-
-`Python` `MoviePy` `FFmpeg` `GitHub Actions` `OpenRouter`
-
----
-
-### 👁️ Retinoblastoma Detection AI
-![Published](https://img.shields.io/badge/STATUS-📄_PUBLISHED-7b2fff?style=flat-square&labelColor=0a0a0a)
-
-**Early-stage retinal cancer detection + explainability**
-- 3-layer preprocessing + EfficientNetV2-M
-- Grad-CAM heatmaps + Flask web deployment
-
-`TensorFlow` `EfficientNetV2-M` `Grad-CAM` `Flask`
-
-</td>
-<td width="50%" valign="top">
-
-### 🔐 Anti-Spoofing Biometric System
-![FYP](https://img.shields.io/badge/STATUS-📝_IEEE_PAPER-ff2d78?style=flat-square&labelColor=0a0a0a)
-
-**3-stage liveness detection (Final Year Project)**
-- MobileNetV3 → ForensicNet → temporal motion
-- IEEE paper + full thesis submitted
-
-`PyTorch` `CNN` `OpenCV` `Feature Engineering`
-
----
-
-### 💻 Junglans IDE
-![IDE](https://img.shields.io/badge/DOMAIN-LOCAL--FIRST_AI-00ff41?style=flat-square&labelColor=0a0a0a)
-
-**AI-native local-first IDE powered by Ollama**
-- Multi-agent pipeline architecture
-- VS Code extension (JunglansNS Tracker) in TypeScript
-- Privacy-first competitor to VS Code
-
-`Electron` `React` `Ollama` `TypeScript` `Multi-Agent`
-
----
-
-### 📈 Stock Prediction LSTM
-![FinTech](https://img.shields.io/badge/DOMAIN-FINTECH-7b2fff?style=flat-square&labelColor=0a0a0a)
-
-**Multi-step equity price forecasting engine**
-- LSTM+Transformer hybrid + FinBERT sentiment
-- Kelly criterion sizing + walk-forward backtesting
-
-`Python` `LSTM` `FinBERT` `yfinance` `TensorFlow`
-
----
-
-### 🛡️ AI Cybersecurity Audit Tool
-![SOC](https://img.shields.io/badge/DOMAIN-SOC%2FVAPT%2FGRC-ff2d78?style=flat-square&labelColor=0a0a0a)
-
-**React + FastAPI security audit platform**
-- Automated SOC / VAPT / GRC analysis
-- AI-powered threat modelling pipeline
-
-`React` `FastAPI` `Python` `Security AI`
-
-</td>
-</tr>
-</table>
-
-<details>
-<summary><b>📦 More Projects — <code>ls -la projects/ | tail -n 20</code></b></summary>
-<br/>
-
-| Project | Description | Stack |
-|:--------|:------------|:------|
-| 🤟 Sign Language CNN | Real-time gesture recognition via webcam | `TensorFlow` `CNN` `OpenCV` `Flask` |
-| 🤖 AI MCQ Generator | Transformer-based question auto-generation | `HuggingFace` `NLP` `Flask` |
-| 🌐 AR Web Apps | Marker-based + markerless AR experiences | `AR.js` `A-Frame` `MindAR` `Three.js` |
-| 📊 Restaurant AI Consultant | RAG-powered business analytics | `LangChain` `Mistral` `RAG` `Python` |
-| 💊 Ocular Disease Classifier | ODIR-5K + Cataract with EfficientNetV2S + CLAHE | `PyTorch` `EfficientNetV2S` `OpenCV` |
-| 🧾 Offline Billing App | Machine-locked OTP activation + Electron | `Electron` `React` `OTP` `Machine-lock` |
-| 📋 Desktop PM App | GitHub + Ollama + time tracking + web health | `Electron` `React` `Ollama` `GitHub API` |
-
-</details>
-
----
-
-<br/>
-
-## 🏆 &nbsp;`> sudo cat /etc/achievements`
-
-<div align="center">
-
-```
-  ╔══════╦══════════════════════════════════════════════════════╦══════════╗
-  ║  🏆  ║  IEEE YESIST12  ·  Tunisia Section  —  Finalist     ║ Sep 2024 ║
-  ╠══════╬══════════════════════════════════════════════════════╬══════════╣
-  ║  🥇  ║  Convolve 3.0  ·  IIT Guwahati  —  Top 20 / 500+   ║ Dec 2024 ║
-  ╠══════╬══════════════════════════════════════════════════════╬══════════╣
-  ║  🥈  ║  Code Fusion 2.0  —  Top 16 / 500+ teams            ║ Jan 2025 ║
-  ║      ║  University Institute of Engineering, Chandigarh     ║          ║
-  ╠══════╬══════════════════════════════════════════════════════╬══════════╣
-  ║  🏅  ║  Hackfest 2.0  —  Finalist  ·  CMR College          ║ Feb 2025 ║
-  ╠══════╬══════════════════════════════════════════════════════╬══════════╣
-  ║  🏅  ║  H! Hacks 2.0  —  Finalist  ·  Anna University      ║ Feb 2025 ║
-  ╠══════╬══════════════════════════════════════════════════════╬══════════╣
-  ║  🥇  ║  1st Prize  ·  Paper Presentation  ·  KPR Institute  ║ Nov 2022 ║
-  ╚══════╩══════════════════════════════════════════════════════╩══════════╝
-```
-
-</div>
-
-<div align="center">
-
-![IEEE](https://img.shields.io/badge/IEEE%20YESIST12-Finalist-00ff41?style=for-the-badge&logo=ieee&logoColor=black&labelColor=0a0a0a)
-![IIT](https://img.shields.io/badge/IIT%20Guwahati-Top%2020-00ff41?style=for-the-badge&labelColor=0a0a0a)
-![Podiums](https://img.shields.io/badge/Hackathons-6%20Podiums-00ff41?style=for-the-badge&labelColor=0a0a0a)
-![Papers](https://img.shields.io/badge/Paper%20Presentations-10%2B-00ff41?style=for-the-badge&labelColor=0a0a0a)
-
-</div>
-
----
-
-<br/>
-
-## 👑 &nbsp;`> whoami --roles`
-
-<div align="center">
-
-| 🎖️ Role | 🏛️ Organization | 📅 Duration |
-|:--------|:----------------|:-----------:|
-| **Secretary** | Association of Artificial Intelligence and Data Science, PACET | Jul 2024 – Apr 2025 |
-| **Additional Secretary** | Association of Science and Humanities, PACET | Jul 2022 – May 2023 |
-| **Executive Member** | Association of CSE / ISTE / EDC | 2022 – 2024 |
-
-</div>
-
----
-
-<br/>
-
-## 📜 &nbsp;`> ls /etc/certs/`
-
-<div align="center">
-
-![Cisco DS](https://img.shields.io/badge/Intro_to_Data_Science-Cisco-0a0a0a?style=for-the-badge&logo=cisco&logoColor=00ff41)
-![GUVI](https://img.shields.io/badge/Master_MongoDB_Python-GUVI-0a0a0a?style=for-the-badge&logo=mongodb&logoColor=00ff41)
-![TCS](https://img.shields.io/badge/Master_Data_Management-TCS_iON-0a0a0a?style=for-the-badge&logoColor=00ff41)
-![SQL](https://img.shields.io/badge/SQL_%26_Relational_DBs-IBM-0a0a0a?style=for-the-badge&logo=ibm&logoColor=00ff41)
-![Cisco Py](https://img.shields.io/badge/Python_Essentials-Cisco-0a0a0a?style=for-the-badge&logo=cisco&logoColor=00ff41)
-![HackerRank](https://img.shields.io/badge/Python_Basic-HackerRank-0a0a0a?style=for-the-badge&logo=hackerrank&logoColor=00ff41)
-
-</div>
-
----
-
-<br/>
-
-## 📈 &nbsp;`> git log --oneline --graph --all`
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=manosakthi3112&show_icons=true&theme=chartreuse-dark&hide_border=true&bg_color=0a0a0a&title_color=00ff41&icon_color=39ff14&text_color=00cc33&ring_color=00ff41" height="165"/>
-&nbsp;&nbsp;
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=manosakthi3112&layout=compact&theme=chartreuse-dark&hide_border=true&bg_color=0a0a0a&title_color=00ff41&text_color=00cc33" height="165"/>
-
-</div>
-
-<br/>
-
-<div align="center">
-
-[![GitHub Streak](https://streak-stats.demolab.com?user=manosakthi3112&theme=dark&hide_border=true&border_radius=10&background=0A0A0A&ring=00FF41&fire=39FF14&currStreakLabel=00FF41&sideLabels=00FF41&currStreakNum=FFFFFF&sideNums=00CC33&dates=00993B)](https://git.io/streak-stats)
-
-</div>
-
-<br/>
-
-<div align="center">
-
-[![Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=manosakthi3112&theme=react&hide_border=true&bg_color=0a0a0a&color=00ff41&line=39ff14&point=00ff41&area=true&area_color=003300&custom_title=COMMIT%20TRAJECTORY%20%2F%2F%20NEURAL%20ACTIVITY%20LOG)](https://github.com/ashutosh00710/github-readme-activity-graph)
-
-</div>
-
-<br/>
-
-<div align="center">
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=manosakthi3112&theme=github_dark" width="100%"/>
-
-<br/>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=manosakthi3112&theme=github_dark" width="49%"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=manosakthi3112&theme=github_dark" width="49%"/>
-
-<br/>
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=manosakthi3112&theme=github_dark" width="49%"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=manosakthi3112&theme=github_dark&utcOffset=5.5" width="49%"/>
-
-</div>
-
----
-
-<br/>
-
-## 🏅 &nbsp;`> curl -s trophies.api/manosakthi3112`
-
-<div align="center">
-
-[![trophy](https://github-profile-trophy.vercel.app/?username=manosakthi3112&theme=matrix&no-frame=true&no-bg=true&margin-w=8&column=7)](https://github.com/ryo-ma/github-profile-trophy)
-
-</div>
-
----
-
-<br/>
-
-## 🐍 &nbsp;`> ./run_snake_animation.sh`
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/output/github-contribution-grid-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/output/github-contribution-grid-snake.svg"/>
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/output/github-contribution-grid-snake-dark.svg" width="100%"/>
-</picture>
-
-</div>
-
-<details>
-<summary>⚙️ <b>One-time Snake setup</b></summary>
-<br/>
-
-Create `.github/workflows/snake.yml` in your profile repo:
-
-```yaml
-name: Generate Snake
-on:
-  schedule: [{ cron: "0 0 * * *" }]
-  workflow_dispatch:
-jobs:
-  generate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      - uses: crazy-max/ghaction-github-pages@v3
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
-</details>
-
----
-
-<br/>
-
-## 🎯 &nbsp;`> cat mission_board_2025.cfg`
-
-<div align="center">
-
-```
-  ╔════════════════════════════════════════════════════════════════════════╗
-  ║                //  MISSION BOARD  2025  //  STATUS DAEMON             ║
-  ╠════════════════════════════════════════════════════════════════════════╣
-  ║  ✅  B.E. CSE Graduated · GPA 8.8               [EXIT 0]             ║
-  ║  ✅  3 Internships Completed                     [EXIT 0]             ║
-  ║  ✅  IEEE YESIST12 Finalist                      [EXIT 0]             ║
-  ║  ✅  IIT Guwahati Hackathon — Top 20             [EXIT 0]             ║
-  ║  ✅  Anti-Spoofing FYP + IEEE Paper Submitted    [EXIT 0]             ║
-  ║  ✅  Tamil Video Pipeline — 200 Videos           [EXIT 0]             ║
-  ║  🔄  EmoFormer 7B (PyTorch SLM)                 [PID 1337, 65%]      ║
-  ║  🔜  Deploy 3 AI Projects to Production          [QUEUED: Q2 2025]    ║
-  ║  🔜  AWS / GCP Cloud Certification              [QUEUED: Q3 2025]    ║
-  ║  🔜  Publish EmoAI Research Paper               [QUEUED: Q3 2025]    ║
-  ║  🔜  Open-Source Contributions ×3               [QUEUED: Q4 2025]    ║
-  ║  🔜  Full-Time ML / AI / Research Role          [STATUS: ACCEPTING]  ║
-  ╚════════════════════════════════════════════════════════════════════════╝
-```
-
-</div>
-
----
-
-<br/>
-
-## 🤝 &nbsp;`> nc -l 9001 # open for collaboration`
-
-<div align="center">
-
-```
-  ╔══════════════════════════════════════════════════════════════════╗
-  ║   //  ACCEPTING CONNECTIONS ON                                   ║
-  ╠══════════════════════════════════════════════════════════════════╣
-  ║   🧠  AI / ML / Deep Learning Research and Products            ║
-  ║   🔥  Small Language Models and Emotional AI Systems            ║
-  ║   📈  FinTech, LSTM and Stock Prediction Systems                ║
-  ║   🤖  Robotics, ROS and Computer Vision Applications            ║
-  ║   🌐  Python APIs and Full-Stack Web Applications               ║
-  ║   📝  Research Papers and IEEE Publications                     ║
-  ║   🔓  Open-Source AI and Data Engineering Tools                 ║
-  ╚══════════════════════════════════════════════════════════════════╝
-```
-
-<br/>
-
-[![LinkedIn](https://img.shields.io/badge/CONNECT_ON_LINKEDIN-0a0a0a?style=for-the-badge&logo=linkedin&logoColor=00ff41)](https://www.linkedin.com/in/manosakthi-thiyagarajan-5141a51b4)
-&nbsp;
-[![Portfolio](https://img.shields.io/badge/VISIT_PORTFOLIO-0a0a0a?style=for-the-badge&logo=vercel&logoColor=00ff41)](https://manosakthi3112.github.io)
-&nbsp;
-[![Email](https://img.shields.io/badge/manot6114@gmail.com-0a0a0a?style=for-the-badge&logo=gmail&logoColor=00ff41)](mailto:manot6114@gmail.com)
-&nbsp;
-[![GitHub](https://img.shields.io/badge/FOLLOW_ON_GITHUB-0a0a0a?style=for-the-badge&logo=github&logoColor=00ff41)](https://github.com/manosakthi3112)
-
-<br/>
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=13&duration=2500&pause=800&color=00FF41&background=00000000&center=true&vCenter=true&width=700&height=30&lines=%22The+best+way+to+predict+the+future+is+to+invent+it.%22+—+Alan+Kay;%22In+God+we+trust.+All+others+must+bring+data.%22+—+Deming;%22Any+sufficiently+advanced+AI+is+indistinguishable+from+magic.%22)](https://git.io/typing-svg)
-
-<br/>
-
-![Quote](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark)
-
-</div>
-
-<br/>
-
----
-
-<!-- FOOTER — no wave, clean matrix close -->
-<div align="center">
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:000000,50:001200,100:000000&height=2&section=footer"/>
-
-```
-[ SESSION TERMINATED ] · MANOSAKTHI THIYAGARAJAN · AI ENGINEER · 2025
-```
-
-![Visitor Badge](https://img.shields.io/badge/Thanks_for_visiting!_Drop_a_⭐_if_you_like_my_work!-0a0a0a?style=for-the-badge&logoColor=00ff41)
-
-</div>
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.card, .section').forEach(el => observer.observe(el));
+
+/* ══ CARD SCAN LINE on hover ══ */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    const sl = card.querySelector('.scan-line');
+    if(sl){ sl.style.animation='none'; sl.offsetHeight; sl.style.animation=''; }
+  });
+});
+</script>
+</body>
+</html>
