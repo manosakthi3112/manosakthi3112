@@ -40,8 +40,8 @@ class ManosakthiThiyagarajan:
     name        = "Manosakthi Thiyagarajan"
     codename    = "MANO-7B"
     degree      = "B.E. AI & Data Science — PACET"
-    gpa         = "8.8 / 10  ·  2022–2026"
-    location    = "Pollachi, TN "
+    gpa         = "8.8 / 10  ·  2022–2025"
+    location    = "Pollachi, TN  [ Remote OK ]"
     email       = "manot6114@gmail.com"
 
     # ── ACTIVE PROCESSES ─────────────────────
@@ -264,10 +264,10 @@ Local-First AI Dev Environment
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=manosakthi3112&show_icons=true&theme=chartreuse-dark&bg_color=000000&title_color=00ff41&icon_color=39ff14&text_color=00cc33&border_color=00ff41&hide_border=false" width="48%" />
+<img src="https://github-stats-extended.vercel.app/api?username=manosakthi3112&show_icons=true&theme=chartreuse-dark&bg_color=000000&title_color=00ff41&icon_color=39ff14&text_color=00cc33&border_color=00ff41&hide_border=false" width="48%" />
 <img src="https://github-readme-streak-stats.herokuapp.com/?user=manosakthi3112&theme=github-dark-blue&background=000000&stroke=00ff41&ring=00ff41&fire=39ff14&currStreakLabel=00ff41&border=00ff41" width="48%" />
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=manosakthi3112&layout=compact&theme=chartreuse-dark&bg_color=000000&title_color=00ff41&text_color=00cc33&border_color=00ff41&hide_border=false" width="48%" />
+<img src="https://github-stats-extended.vercel.app/api/top-langs/?username=manosakthi3112&layout=compact&theme=chartreuse-dark&bg_color=000000&title_color=00ff41&text_color=00cc33&border_color=00ff41&hide_border=false" width="48%" />
 
 </div>
 
