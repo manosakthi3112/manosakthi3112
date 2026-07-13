@@ -44,10 +44,6 @@ class ManosakthiThiyagarajan:
     location    = "Pollachi, TN "
     email       = "manot6114@gmail.com"
 
-    # ── ACTIVE PROCESSES ─────────────────────
-    current     = "Software Dev @ Mr. Intelligence Inc."
-    club_role   = "Secretary, AI & DS Association"
-
     # ── FLAGSHIP BUILDS ──────────────────────
     flagship = {
         "EmoFormer 7B"    : "Emotional SLM ← PyTorch [65%]",
