@@ -135,18 +135,7 @@ root@manosakthi:~$ ps aux | grep internship
 
 `Python` `Pandas` `MySQL` `scikit-learn`
 
-</td><td width="50%" valign="top">
-
-**💻 SOFTWARE DEVELOPER** *(Current)*
-*Mr. Intelligence Inc.*
-`Live`
-
-- Building and shipping production AI tooling
-- Cross-functional work across ML + full-stack systems
-
-`Full-Stack` `AI Systems` `Production`
-
-</td></tr>
+</tr>
 </table>
 
 <br/>
