@@ -40,8 +40,8 @@ class ManosakthiThiyagarajan:
     name        = "Manosakthi Thiyagarajan"
     codename    = "MANO-7B"
     degree      = "B.E. AI & Data Science — PACET"
-    gpa         = "8.8 / 10  ·  2022–2025"
-    location    = "Pollachi, TN  [ Remote OK ]"
+    gpa         = "8.8 / 10  ·  2022–2026"
+    location    = "Pollachi, TN "
     email       = "manot6114@gmail.com"
 
     # ── ACTIVE PROCESSES ─────────────────────
