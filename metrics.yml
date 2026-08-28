@@ -1,0 +1,55 @@
+# Place this file at: .github/workflows/metrics.yml
+# in your PROFILE repo (the special repo named exactly "manosakthi3112/manosakthi3112").
+# Create that repo first if it doesn't exist yet — GitHub turns it into your profile page.
+
+name: Metrics
+on:
+  workflow_dispatch:        # lets you trigger it manually from the Actions tab
+  schedule:
+    - cron: "0 0 * * *"     # regenerate once a day
+  push:
+    branches: [master, main]
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: github-metrics.svg
+          user: manosakthi3112
+          template: classic
+
+          # --- core header / activity / community section ---
+          base: header, activity, community, repositories
+
+          # --- isometric commit calendar ---
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+          # --- most-used languages (great for an AI/ML profile) ---
+          plugin_languages: yes
+          plugin_languages_analysis_timeout: 15
+          plugin_languages_categories: markup, programming
+          plugin_languages_limit: 8
+          plugin_languages_details: bytes-size, percentage
+
+          # --- coding habits & fun facts ---
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_facts: yes
+
+          # --- achievements badge shelf ---
+          plugin_achievements: yes
+          plugin_achievements_threshold: C
+
+          # --- pin/feature specific repos (replace with your real repo names) ---
+          plugin_repositories: yes
+          plugin_repositories_featured: manosakthi3112/emoformer-7b, manosakthi3112/aura-companion
+
+          # --- recently starred repos ---
+          plugin_stars: yes
+          plugin_stars_limit: 4
