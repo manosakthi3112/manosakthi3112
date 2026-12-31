@@ -1,219 +1,182 @@
-<!-- ═══════════════ HEADER ═══════════════ -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF006E,50:8338EC,100:3A86FF&height=230&section=header&text=Manosakthi%20Thiyagarajan&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=AI%20Engineer%20%7C%20ML%20Researcher%20%7C%20Full-Stack%20Developer&descSize=18&descAlignY=58" alt="header" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/hero-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/hero-light.svg" alt="Manosakthi, written in dots that rearrange into the Tamil spelling, மனோசக்தி" width="100%"></picture>
+
+### I build AI that reads medical scans, catches fake faces and talks back in Tamil.
+
+I'm Manosakthi Thiyagarajan, an AI engineer from Pollachi, Tamil Nadu, and the founder of [Junglans Solutions](https://www.junglans.in), where we build private AI and web apps for businesses. I studied AI and Data Science (B.Tech, class of 2026, GPA 8.8/10), and I'm open to AI and ML roles.
+
+<p>
+<a href="https://manosakthi3112.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-portfolio-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-portfolio-light.svg" alt="Portfolio" height="44"></picture></a>
+<a href="https://github.com/manosakthi3112/manosakthi3112/blob/main/Mano_one_page.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-resume-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-resume-light.svg" alt="Résumé" height="44"></picture></a>
+<a href="https://www.linkedin.com/in/manosakthi-thiyagarajan-5141a51b4"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-linkedin-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-linkedin-light.svg" alt="LinkedIn" height="44"></picture></a>
+<a href="https://leetcode.com/u/manot6114"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-leetcode-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-leetcode-light.svg" alt="LeetCode" height="44"></picture></a>
+<a href="mailto:manot6114@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-email-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/btn-email-light.svg" alt="Email me" height="44"></picture></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/manosakthi3112">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=8338EC&center=true&vCenter=true&width=700&height=50&lines=Building+intelligent+systems+%F0%9F%A7%A0;Training+LLMs+%26+Computer+Vision+models+%F0%9F%91%81%EF%B8%8F;Shipping+Edge+AI+to+the+real+world+%E2%9A%A1;IEEE+YESIST12+Finalist+%F0%9F%8F%86;Let's+build+the+future+together+%F0%9F%9A%80" alt="Typing SVG" />
-  </a>
-</p>
+## Try something
 
-<p align="center">
-  <img src="https://img.shields.io/badge/📍-Pollachi,_TN-FF006E?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/🎓-B.E._AI_&_DS-8338EC?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/📊-GPA_8.8%2F10-3A86FF?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/🏆-IEEE_Finalist-06FFA5?style=for-the-badge&labelColor=1a0a2e" />
-  <img src="https://img.shields.io/badge/⚡-Open_to_Opportunities-FFBE0B?style=for-the-badge&labelColor=1a0a2e" />
-</p>
+<a href="https://jungcode.junglans.in"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-jungcode-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-jungcode-light.svg" alt="jungCode running a bubble sort: the current line lights up as the bars swap into order" width="100%"></picture></a>
 
-<p align="center">
-  <a href="mailto:manot6114@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="https://linkedin.com/in/YOUR-LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://github.com/manosakthi3112"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <a href="https://your-portfolio.com"><img src="https://img.shields.io/badge/Portfolio-06FFA5?style=for-the-badge&logo=vercel&logoColor=black" /></a>
-</p>
+**[jungCode](https://jungcode.junglans.in)** runs your code one line at a time and shows every variable, the call stack and the complexity as it goes. Paste in Python, JavaScript, C, C++, Java, Go or Rust and press Run. ([source](https://github.com/manosakthi3112/Jung-code))
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=manosakthi3112&label=Profile%20views&color=8338EC&style=flat-square" alt="views" />
-  <img src="https://img.shields.io/github/followers/manosakthi3112?label=Followers&style=flat-square&color=FF006E" alt="followers" />
-</p>
+| Also live in your browser | What you can do there |
+|:--|:--|
+| [JungVis](https://jungvis.junglans.in) | Watch machine learning models learn |
+| [JunglansForge](https://jungforge.junglans.in) | Design a chatbot on a canvas and add it to a website |
+| [AR walking directions](https://location-markerless.vercel.app) | Follow a route drawn over your phone's camera view |
 
-<!-- ═══════════════ ABOUT ═══════════════ -->
-## 👨‍💻 About Me
+Two of my tools are packages you can install:
 
-```python
-class Manosakthi:
-    role     = "AI Engineer · ML Researcher · Full-Stack Developer"
-    studying = "B.E. in AI & Data Science (GPA 8.8/10)"
-    focus    = ["Large Language Models", "Computer Vision", "Edge AI"]
-    based_in = "Pollachi, Tamil Nadu, India 🇮🇳"
-    currently_building = ["EmoFormer 7B", "Junglans IDE", "AI & DS Hub"]
-    fun_fact = "I make AI that speaks Tamil 🗣️"
-    status   = "Open to opportunities ⚡"
+```sh
+pip install jung                # records which code came from AI, and why
+npm install @junglans/trail     # site analytics and heatmaps kept in your own database
 ```
 
-<div align="center">
+## Selected work
 
-| 🎓 **8.8** | 🏆 **6+** | 📄 **10+** | 🚀 **15+** |
-|:---:|:---:|:---:|:---:|
-| GPA / 10 | Hackathon Wins | Research Papers | Projects |
-
-</div>
-
-<!-- ═══════════════ TECH STACK ═══════════════ -->
-## 🛠️ Tech Stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytorch,tensorflow,opencv,sklearn,pandas,react,nodejs,django,flask,postgres,mongodb,docker,git,linux&theme=dark&perline=8" />
+<p>
+<a href="https://github.com/manosakthi3112/floor_plan"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-plancraft-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-plancraft-light.svg" alt="PlanCraft3D: upload a floor plan image and get a 3D model you can edit in the browser." width="410"></picture></a>
+<a href="https://github.com/manosakthi3112/Emotional"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-aura-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-aura-light.svg" alt="Aura: an emotional companion that answers in English, Tanglish and Tamil." width="410"></picture></a>
+<a href="https://github.com/manosakthi3112/RETINOBLASTAMA-DETECTION-USING-DEEP-LEARNING"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-retina-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-retina-light.svg" alt="Retinoblastoma detection: screens retinal images for a childhood eye cancer and shows where the model looked." width="410"></picture></a>
+<a href="https://github.com/manosakthi3112/Three-Stage-Face-Anti-Spoofing-"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-spoof-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/work-spoof-light.svg" alt="Three-stage anti-spoofing: tells a live face from a printed photo or a video replayed on a screen." width="410"></picture></a>
 </p>
 
 <details>
-<summary><b>🔍 Click to expand the full breakdown</b></summary>
+<summary><b>How PlanCraft3D works</b></summary>
 <br>
 
-| Area | Tools |
-|---|---|
-| 🧠 **AI / ML** | PyTorch · TensorFlow · Transformers · HuggingFace · scikit-learn · CUDA |
-| 👁️ **Computer Vision** | OpenCV · Object Detection · Edge AI optimization |
-| 💬 **NLP / LLMs** | Tamil NLP · Ollama · Multi-turn context tracking |
-| 🌐 **Full-Stack** | React · Node.js · Django · Flask · WebSocket · Electron |
-| 🗄️ **Data** | PostgreSQL · MongoDB · SQLite · Pandas · ETL |
-| 🤖 **Robotics & Ops** | ROS · Docker · Git · Linux · FFmpeg |
+YOLOv8, OpenCV and Tesseract read the walls, openings and room labels from the uploaded image. FastAPI queues that work through Redis and reports progress over a WebSocket. You correct the 2D plan in Konva, and Three.js builds the 3D model from the same data, ready to export as GLTF or PNG.
+
+The MVP is finished. Undo and redo are the main things still missing. [Read the deep dive](https://github.com/manosakthi3112/floor_plan)
 
 </details>
 
-<!-- ═══════════════ PROJECTS ═══════════════ -->
-## 🚀 Featured Projects
+<details>
+<summary><b>How Aura works</b></summary>
+<br>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>⚡ EmoFormer 7B &nbsp;<img src="https://img.shields.io/badge/🟡_65%25-FFBE0B?style=flat-square" /></h3>
-      Emotional AI language model with multi-turn context tracking and mood-shifting capabilities.<br><br>
-      <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" />
-      <img src="https://img.shields.io/badge/Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black" />
-      <img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white" />
-    </td>
-    <td width="50%" valign="top">
-      <h3>🗣️ Aura Companion &nbsp;<img src="https://img.shields.io/badge/🟢_Live_v5.6-06FFA5?style=flat-square&labelColor=1a0a2e" /></h3>
-      Tamil AI chatbot with persistent conversation history and personality tuning.<br><br>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-      <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white" />
-      <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎬 Tamil Video Pipeline &nbsp;<img src="https://img.shields.io/badge/🟢_Complete-06FFA5?style=flat-square&labelColor=1a0a2e" /></h3>
-      Automated 200+ video generation pipeline with TTS and rendering.<br><br>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-      <img src="https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white" />
-      <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
-    </td>
-    <td width="50%" valign="top">
-      <h3>🖥️ Junglans IDE &nbsp;<img src="https://img.shields.io/badge/🟡_55%25-FFBE0B?style=flat-square" /></h3>
-      Privacy-first AI development environment with zero external dependencies.<br><br>
-      <img src="https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white" />
-      <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" />
-      <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square" />
-      <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>📱 MrIntel Ops &nbsp;<img src="https://img.shields.io/badge/🟢_Live-06FFA5?style=flat-square&labelColor=1a0a2e" /></h3>
-      Real-time AI infrastructure monitoring and management dashboard.<br><br>
-      <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" />
-      <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
-      <img src="https://img.shields.io/badge/WebSocket-010101?style=flat-square" />
-      <img src="https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white" />
-    </td>
-    <td width="50%" valign="top">
-      <h3>🎯 AI & DS Hub &nbsp;<img src="https://img.shields.io/badge/🟡_78%25-FFBE0B?style=flat-square" /></h3>
-      Educational platform for AI/ML learning and community collaboration.<br><br>
-      <img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" />
-      <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" />
-      <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-    </td>
-  </tr>
-</table>
+Aura is a fine-tuned BlenderBot 400M with emotion tokens. It detects the language you write in, converts between Tamil script and Tanglish, retrieves related counselling examples from a graph, then scores several candidate replies before it answers. Messages that suggest a crisis skip the model and get a fixed safety response.
 
-<!-- ═══════════════ EXPERIENCE ═══════════════ -->
-## 💼 Experience
+[See the code](https://github.com/manosakthi3112/Emotional)
+
+</details>
+
+<details>
+<summary><b>How retinoblastoma detection works</b></summary>
+<br>
+
+Each retinal image goes through three clean-up steps (MSRCR, CLAHE and vessel suppression) before EfficientNetV2-M classifies it. Grad-CAM then draws a heatmap over the regions that drove the decision, so a clinician can check the reasoning. This is a research project, not a diagnostic device.
+
+[See the code](https://github.com/manosakthi3112/RETINOBLASTAMA-DETECTION-USING-DEEP-LEARNING)
+
+</details>
+
+<details>
+<summary><b>How three-stage anti-spoofing works</b></summary>
+<br>
+
+1. **Quality check.** Blurred and low-quality frames are rejected first.
+2. **Texture and frequency.** EfficientNet looks for skin texture that paper doesn't have, while an FFT branch looks for the moiré pattern a screen leaves behind.
+3. **Time.** A live face moves naturally from frame to frame. A photo doesn't.
+
+[See the code](https://github.com/manosakthi3112/Three-Stage-Face-Anti-Spoofing-)
+
+</details>
+
+<details>
+<summary><b>More projects</b></summary>
+<br>
+
+| Project | What it does |
+|:--|:--|
+| [Plant disease detection](https://github.com/manosakthi3112/LEAVE_DISEASE_DETECTION_Multistage) | Sorts leaf photos into 38 healthy and diseased classes with DenseNet201 and EfficientNetV2-M combined |
+| [Digital display reader](https://github.com/manosakthi3112/DIGITAL_DISPLAY_DETECTION) | Reads the digits on 7-segment displays with YOLOv8, from images, video or a webcam |
+| [Junglans Project Manager](https://github.com/manosakthi3112/JUNGLANS_PROJECT_MANAGER) | Desktop app that catalogues your software projects and keeps the data on your computer |
+| [Sign language classifier](https://github.com/manosakthi3112/SIGN-LANGUAGE-CLASSIFICATION-USING-CNN-MODEL-IN-PYTORCH) | Recognises hand signs with a CNN in PyTorch |
+
+These don't have public code yet:
+
+| Project | What it does |
+|:--|:--|
+| EmoFormer 7B | Emotional language model that tracks mood across a conversation |
+| Junglans IDE | Code editor with AI built in that keeps your work private |
+| Tamil video pipeline | Generates narrated Tamil videos, 200+ so far |
+| MrIntel Ops | Real-time dashboard for monitoring AI infrastructure |
+| AI & DS Hub | Learning platform and community for AI and data science |
+
+</details>
+
+## Activity
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/activity-dark.svg"><img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/main/assets/activity-light.svg" alt="A year of GitHub contributions with a snake moving through them, and a count of public repositories by language" width="100%"></picture>
+
+## Awards
+
+| Result | Competition | When |
+|:--|:--|:--|
+| Top 20 | Convolve 3.0, Pan-IIT AI/ML Hackathon, IIT Guwahati | Dec 2024 |
+| Top 16 | Code Fusion 2.0, UIE Chandigarh | Jan 2025 |
+| Finalist | YESIST12, IEEE Tunisia Section | Sep 2024 |
+| Finalist | Prometeo '25, IIT Jodhpur | Jan 2025 |
+| Finalist | Hackfest 2.0, CMR College | Feb 2025 |
+| Finalist | H! Hacks 2.0, Anna University | Feb 2025 |
+| 1st prize | Paper presentation, KPR Institute of Engineering | Nov 2022 |
+
+## Experience
 
 <details open>
-<summary><b>🤖 Robotics & AI Intern</b> — iHub School of Learning, Coimbatore · <i>Apr–May 2025</i></summary>
+<summary><b>Robotics and AI intern</b>, iHub School of Learning, Coimbatore (Apr to May 2025)</summary>
 <br>
 
-- ROS-based robotic control
-- PyTorch object detection
-- Edge AI optimization
+- Fed sensor data into robot control systems in Python and simulated movement in ROS
+- Built object detection and obstacle avoidance with deep learning
 
 </details>
 
 <details>
-<summary><b>🧠 ML Engineer Intern</b> — Live Stream Technologies, Coimbatore · <i>Oct–Nov 2024</i></summary>
+<summary><b>Machine learning intern</b>, Live Stream Technologies, Coimbatore (Oct to Nov 2024)</summary>
 <br>
 
-- CNN + LSTM pipelines
-- NLP with HuggingFace
-- Hyperparameter tuning
+- Trained CNN and LSTM models on image and time-series data
+- Added NLP text analysis, and improved accuracy through hyperparameter tuning
 
 </details>
 
 <details>
-<summary><b>📊 Data Science Intern</b> — Neha Solutions, Pollachi · <i>Jun–Jul 2024</i></summary>
+<summary><b>Data science intern</b>, Neha Solutions, Pollachi (Jun to Jul 2024)</summary>
 <br>
 
-- ETL pipelines
-- Dashboard creation
-- Predictive modeling
+- Built Python pipelines for cleaning and analysing data, and predictive models on top of them
+- Sped up SQL queries and charted results in Matplotlib and Seaborn
 
 </details>
 
-<!-- ═══════════════ ACHIEVEMENTS ═══════════════ -->
-## 🏆 Achievements
+<details>
+<summary><b>Skills</b></summary>
+<br>
 
-| | Achievement | When |
-|:-:|---|:-:|
-| 🥇 | **IEEE YESIST12 Finalist** — Tunisia Section | Sep 2024 |
-| 🎖️ | **IIT Guwahati Top 20** — Convolve 3.0 Competition | Dec 2024 |
-| 🏅 | **6 Hackathon Podiums** — National AI/ML Competitions | 2023–2025 |
-| 📚 | **10+ Research Papers** — IEEE & ISTE Publications | — |
-| 👑 | **EDC Executive** — Leadership Role | 2024–2025 |
+| Area | What I use |
+|:--|:--|
+| Models | PyTorch, TensorFlow, Transformers, scikit-learn, Ollama |
+| Vision | OpenCV, YOLOv8, EfficientNet, Grad-CAM |
+| Web | React, Next.js, Three.js, Flask, FastAPI, Node.js |
+| Data | PostgreSQL, MongoDB, MySQL, SQLite, Redis |
+| Robotics and tools | ROS, Unity, Docker, Git, Linux |
+| Languages | Python, JavaScript, TypeScript, Java, C, SQL |
 
-<!-- ═══════════════ STATS ═══════════════ -->
-## 📊 GitHub Stats
+</details>
 
-<p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=manosakthi3112&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=8338EC&icon_color=FF006E&include_all_commits=true&count_private=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=manosakthi3112&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=8338EC&langs_count=8" />
-</p>
+<details>
+<summary><b>Leadership and certifications</b></summary>
+<br>
 
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=manosakthi3112&theme=tokyonight&hide_border=true&background=0d1117&ring=8338EC&fire=FF006E&currStreakLabel=06FFA5" />
-</p>
+- Secretary, Association of AI and Data Science (Jul 2024 to Apr 2026)
+- Additional Secretary, Association of Science and Humanities (Jul 2022 to May 2023)
+- Executive member, Association of Computer Science and Engineering, ISTE and EDC (2022 to 2024)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/master/github-metrics.svg" alt="GitHub metrics" />
-</p>
+Certificates: Introduction to Data Science and Python Essentials (Cisco), Master MongoDB for Python (GUVI), Master Data Management (TCS iON), SQL and Relational Databases (Cognitive Class), Python Basic (HackerRank).
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=manosakthi3112&theme=tokyo-night&hide_border=true&bg_color=0d1117&color=8338EC&line=FF006E&point=06FFA5&area=true&area_color=8338EC" width="95%" />
-</p>
+</details>
 
-<!-- ═══════════════ SNAKE ═══════════════ -->
-## 🐍 Contribution Snake
+## Say hello
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/output/github-snake.svg" />
-    <img alt="snake eating my contributions" src="https://raw.githubusercontent.com/manosakthi3112/manosakthi3112/output/github-snake-dark.svg" />
-  </picture>
-</p>
-
-<!-- ═══════════════ CONTACT ═══════════════ -->
-## 📬 Let's Connect
-
-<p align="center">
-  <a href="mailto:manot6114@gmail.com"><img src="https://img.shields.io/badge/📧_manot6114@gmail.com-FF006E?style=for-the-badge" /></a>
-  <img src="https://img.shields.io/badge/📱_+91_9361043465-8338EC?style=for-the-badge" />
-</p>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2500&pause=1000&color=3A86FF&center=true&vCenter=true&width=500&lines=Open+to+AI%2FML+roles+%26+collaborations;Let's+build+the+future+together+%F0%9F%9A%80" alt="footer typing" />
-</p>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:3A86FF,50:8338EC,100:FF006E&height=120&section=footer" width="100%" alt="footer" />
+Hiring, or have a problem that needs a model? Write to [manot6114@gmail.com](mailto:manot6114@gmail.com).
