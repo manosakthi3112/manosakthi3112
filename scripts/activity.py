@@ -13,7 +13,7 @@ import urllib.request
 from collections import Counter
 from datetime import date
 
-from dots import THEMES, n, save, svg, text
+from dots import MODES, THEMES, bi, n, save, svg, swap_css, text
 
 USER = os.environ.get("PROFILE_USER", "manosakthi3112")
 LEVELS = {
@@ -56,10 +56,10 @@ def languages():
         if len(batch) < 100:
             break
         page += 1
-    return Counter(r["language"] for r in repos if r["language"] and not r["fork"]).most_common()
+    return Counter(r["language"] for r in repos if r["language"] and not r["fork"] and r["name"] != USER).most_common()
 
 
-def draw(theme, days, langs):
+def draw(theme, mode, days, langs):
     t, ramp = THEMES[theme], LEVELS[theme]
     p, left, top, T = 15.3, 24, 62, 44
     weeks = (len(days) + 6) // 7
@@ -78,11 +78,11 @@ def draw(theme, days, langs):
     total = dist[-1]
     frames = "".join(f"{100 * d / total:.2f}%{{transform:translate({n(x)}px,{n(y)}px)}}" for d, (x, y) in zip(dist, stops))
     css = (f".s{{transform:translate(-60px,{top}px);animation:s {T}s linear infinite both}}@keyframes s{{{frames}}}"
-           f".c{{animation:c {T}s linear infinite both}}@keyframes c{{0%{{transform:none}}1%,55%{{transform:scale(.3)}}70%,to{{transform:none}}}}")
+           f".c{{animation:c {T}s linear infinite both}}@keyframes c{{0%{{transform:none}}1%,55%{{transform:scale(.3)}}70%,to{{transform:none}}}}") + (swap_css(t) if mode == "both" else "")
 
     total_count = sum(c for *_, c in days)
     title = f"{total_count:,} contributions in the last year"
-    body = text(title, left - 4, 32, 21, t["ink"])
+    body = bi(t, mode, title, f"கடந்த ஆண்டில் {total_count:,} பங்களிப்புகள்", left - 4, 32, 21, t["ink"], "display")
     for i, (_, level, count) in enumerate(days):
         x, y = at(i)
         if not level:
@@ -104,7 +104,7 @@ def draw(theme, days, langs):
         month = first.month
 
     y0 = top + 7 * p + 54
-    body += text("What my public repositories are written in", left - 4, y0, 16, t["ink"])
+    body += bi(t, mode, "What my public code is written in", "என் பொது code எழுதப்பட்ட மொழிகள்", left - 4, y0, 16, t["ink"], "display")
     shown = langs[:6]
     for i, (name, count) in enumerate(shown):
         x, y = left - 4 + (i // 3) * 440, y0 + 27 + (i % 3) * 21
@@ -119,5 +119,6 @@ def draw(theme, days, langs):
 if __name__ == "__main__":
     days, langs = contributions(), languages()
     for theme in THEMES:
-        print(save("activity", theme, draw(theme, days, langs)))
+        for mode in MODES:
+            print(save("activity", theme, draw(theme, mode, days, langs), mode))
     print(sum(c for *_, c in days), "contributions;", langs)

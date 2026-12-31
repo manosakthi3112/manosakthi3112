@@ -4,6 +4,8 @@
     python scripts/art.py            # everything
     python scripts/art.py hero       # just one piece
 
+It also writes README.md (both languages), README.en.md and README.ta.md.
+
 These only change when you edit this file, so nothing runs it on a schedule.
 """
 import math
@@ -13,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.optimize import linear_sum_assignment
 
-from dots import THEMES, n, save, shape, svg, text
+from dots import CLOCK, MODES, ROOT, THEMES, bi, n, save, shape, svg, swap_css, text
 
 
 # ---------------------------------------------------------------- halftone
@@ -29,10 +31,9 @@ def raster(glyphs, w, h, k=4):
             continue
         outer = max(contours, key=lambda c: abs(area(c)))
         sign = area(outer) > 0
-        for want in (True, False):          # solids first, then the holes
-            for c in contours:
-                if (area(c) > 0) == (sign == want):
-                    draw.polygon([(x * k, y * k) for x, y in c], fill=255 if want else 0)
+        # Largest first, so a hole lands on its letter and the "a" lands inside the "@".
+        for c in sorted(contours, key=lambda c: -abs(area(c))):
+            draw.polygon([(x * k, y * k) for x, y in c], fill=255 if (area(c) > 0) == sign else 0)
     return np.asarray(img, dtype=float) / 255
 
 
@@ -68,30 +69,63 @@ def pair(a, b):
 
 # -------------------------------------------------------------------- hero
 
-def hero(theme):
+def morph(theme, mode, en, ta, w, h, pitch, crop=None, title=""):
+    """Lettering in dots. en and ta are (text, font, size, x, baseline).
+
+    With both languages the dots travel from one word to the other. With one,
+    they stay put and a wave of colour passes through.
+    """
     t = THEMES[theme]
-    w, h, pitch = 1280, 330, 9.4
-
-    def word(s, font, width, base):
-        size = 100 * width / shape(s, font, 100)[1]
-        return halftone(raster(shape(s, font, size, (w - width) / 2, base)[2], w, h), w, h, pitch)
-
-    pairs = pair(word("Manosakthi", "poster", 1240, 262), word("மனோசக்தி", "tamil-poster", 1130, 250))
+    word = lambda v: halftone(raster(shape(v[0], v[1], v[2], v[3], v[4])[2], w, h), w, h, pitch)
+    pairs = pair(word(en), word(ta)) if mode == "both" else [(d, d) for d in word(ta if mode == "ta" else en)]
     groups = {}
     for (ax, ay, ae), (bx, by, be) in pairs:
         cls = "ef"[not ae] + "ef"[not be]
-        groups.setdefault((int(ax / 40), cls), []).append(
-            f'<circle r="4" style="--a:translate({n(ax)}px,{n(ay)}px);--b:translate({n(bx)}px,{n(by)}px)"/>')
-    body = "".join(f'<g class="{cls}" style="--t:{col * .022:.2f}s">{"".join(c)}</g>'
+        end = f";--b:translate({n(bx)}px,{n(by)}px)" if mode == "both" else ""
+        groups.setdefault((int(ax / 40), cls), []).append(f'<circle r="{n(pitch * .43)}" style="--a:translate({n(ax)}px,{n(ay)}px){end}"/>')
+    wave = .022 if mode == "both" else .07
+    body = "".join(f'<g class="{cls}" style="--t:{col * wave * 1280 / w:.2f}s">{"".join(c)}</g>'
                    for (col, cls), c in sorted(groups.items()))
-    css = ("circle{transform:var(--a);animation:m 13s ease-in-out var(--t) infinite}"
-           "@keyframes m{0%,40%{transform:var(--a)}52%,86%{transform:var(--b)}98%,to{transform:var(--a)}}")
-    for a in "ef":
-        for b in "ef":
-            ca, cb = t["edge" if a == "e" else "fill"], t["hot_edge" if b == "e" else "hot_fill"]
-            css += (f".{a}{b}{{fill:{ca};animation:{a}{b} 13s ease-in-out var(--t) infinite}}"
-                    f"@keyframes {a}{b}{{0%,40%{{fill:{ca}}}52%,86%{{fill:{cb}}}98%,to{{fill:{ca}}}}}")
-    return svg(w, 236, f'<g transform="translate(0 -70)">{body}</g>', css, "Manosakthi Thiyagarajan")
+    css = "circle{transform:var(--a)}"
+    if mode == "both":
+        css += (f"circle{{animation:m {CLOCK}s ease-in-out var(--t) infinite}}"
+                "@keyframes m{0%,42%{transform:var(--a)}51%,89%{transform:var(--b)}98%,to{transform:var(--a)}}")
+    marks = "0%,42%{%s}51%,89%{%s}98%,to{%s}" if mode == "both" else "0%,30%{%s}38%,42%{%s}52%,to{%s}"
+    for cls in sorted({c for _, c in groups}):
+        ca, cb = t["edge" if cls[0] == "e" else "fill"], t["hot_edge" if cls[1] == "e" else "hot_fill"]
+        css += (f".{cls}{{fill:{ca};animation:{cls} {CLOCK}s ease-in-out var(--t) infinite}}"
+                f"@keyframes {cls}{{" + marks.replace("{%s}", "{{fill:{}}}").format(ca, cb, ca) + "}")
+    top, high = crop or (0, h)
+    return svg(w, high, f'<g transform="translate(0 {n(-top)})">{body}</g>' if top else body, css, title)
+
+
+def hero(theme, mode):
+    def fit(s, font, width, base):
+        return s, font, 100 * width / shape(s, font, 100)[1], (1280 - width) / 2, base
+    return morph(theme, mode, fit("Manosakthi", "poster", 1240, 262), fit("மனோசக்தி", "tamil-poster", 1130, 250),
+                 1280, 330, 9.4, (70, 236), "Manosakthi Thiyagarajan")
+
+
+def heading(en, ta):
+    def draw(theme, mode):
+        return morph(theme, mode, (en, "poster", 64, 2, 62), (ta, "tamil-poster", 55, 2, 59), 840, 88, 4, title=en if mode != "ta" else ta)
+    return draw
+
+
+def email(theme, mode):
+    line = ("manot6114@gmail.com", "poster", 78, 4, 70)
+    return morph(theme, "en", line, line, 840, 100, 4.4, title="manot6114@gmail.com")
+
+
+def intro(theme, mode):
+    t = THEMES[theme]
+    body = bi(t, mode, ["I build AI that reads medical scans,", "catches fake faces and talks back in Tamil."],
+              ["மருத்துவப் படங்களைப் படிக்கும், போலி முகங்களைக்", "கண்டுபிடிக்கும், தமிழில் பேசும் AI உருவாக்குகிறேன்."],
+              4, 40, 34, t["ink"], "display", 1.32, 826)
+    body += bi(t, mode, ["AI engineer from Pollachi and founder of Junglans Solutions.", "Open to AI and ML roles."],
+               ["பொள்ளாச்சியைச் சேர்ந்த AI பொறியாளர், Junglans Solutions நிறுவனர்.", "AI மற்றும் ML வேலைகளுக்குத் தயாராக இருக்கிறேன்."],
+               4, 130, 20, t["muted"], "body", 1.5, 826)
+    return svg(840, 178, body, swap_css(t) if mode == "both" else "", "About Manosakthi")
 
 
 # ----------------------------------------------------------------- buttons
@@ -105,17 +139,27 @@ ICONS = {
 }
 
 
-def button(key, label, primary=False):
-    def draw(theme):
+def button(key, en, ta, primary=False):
+    def draw(theme, mode):
         t = THEMES[theme]
-        tw = shape(label, "display", 17)[1]
-        w, h = tw + 62, 44
+        wide = {"en": shape(en, "display", 17)[1], "ta": shape(ta, "tamil", 17)[1]}
+        w = (max(wide.values()) if mode == "both" else wide[mode]) + 62
         bg, fg = (t["solid"], t["on_solid"]) if primary else (t["wash"], t["ink"])
         edge = "" if primary else f' stroke="{t["line"]}"'
-        return svg(w, h, f'<rect x=".5" y=".5" width="{n(w - 1)}" height="43" rx="21.5" fill="{bg}"{edge}/>'
+        return svg(w, 44, f'<rect x=".5" y=".5" width="{n(w - 1)}" height="43" rx="21.5" fill="{bg}"{edge}/>'
                    f'<g transform="translate(17 12)" fill="none" stroke="{fg if primary else t["edge"]}" stroke-width="1.7" '
                    f'stroke-linecap="round" stroke-linejoin="round">{ICONS[key]}</g>'
-                   + text(label, 45, 28, 17, fg), title=label)
+                   + bi(t, mode, en, ta, 45, 28, 17, fg, "display"), swap_css(t) if mode == "both" else "", en)
+    return draw
+
+
+def switch(label, font, value):
+    """Language button. It is filled in when its own page is showing."""
+    def draw(theme, mode):
+        t, on = THEMES[theme], mode == value
+        w = shape(label, font, 17)[1] + 36
+        return svg(w, 44, f'<rect x=".5" y=".5" width="{n(w - 1)}" height="43" rx="10" fill="{t["hot_edge"] if on else t["hot_wash"]}"/>'
+                   + text(label, 18, 28, 17, ("#FFFFFF" if theme == "light" else "#1E0A04") if on else t["ink"], font), title=label)
     return draw
 
 
@@ -124,18 +168,81 @@ def button(key, label, primary=False):
 W, H = 400, 330
 
 
-def panel(t, title, lines, art, css, hot=False, note=None):
+def panel(t, mode, title, lines, art, css, hot=False):
     body = f'<rect width="{W}" height="{H}" rx="18" fill="{t["hot_wash" if hot else "wash"]}"/>' + art
-    body += text(title, 24, 262, 25, t["ink"])
-    for i, line in enumerate(lines):
-        body += text(line, 24, 286 + i * 20, 14.5, t["muted"], "body")
-    return svg(W, H, body, css, title)
+    body += bi(t, mode, *title, 24, 262, 25, t["ink"], "display", room=352)
+    body += bi(t, mode, *lines, 24, 286, 14.5, t["muted"], "body", 1.38, 352)
+    return svg(W, H, body, css + (swap_css(t) if mode == "both" else ""), title[0])
 
 
-def jungcode(theme):
+def tile(en, ta, title, art):
+    """Small link card: a dot drawing whose dots light up in turn, and a line of text."""
+    def draw(theme, mode):
+        t = THEMES[theme]
+        body = f'<rect width="{W}" height="112" rx="18" fill="{t["wash"]}"/>'
+        dots = art()
+        for i, (x, y, r, hot) in enumerate(dots):
+            body += (f'<circle class="{"h" if hot else "q"}" cx="{n(24 + x)}" cy="{n(22 + y)}" r="{r}" '
+                     f'style="--t:{i * 2.4 / len(dots):.2f}s;transform-origin:{n(24 + x)}px {n(22 + y)}px"/>')
+        body += bi(t, mode, *title, 116, 52, 21, t["ink"], "display", room=262)
+        body += bi(t, mode, en, ta, 116, 78, 14.5, t["muted"], "body", room=262)
+        css = (f".q{{fill:{t['fill']};animation:q 4.8s ease-in-out var(--t) infinite}}.h{{fill:{t['hot_edge']};animation:q 4.8s ease-in-out var(--t) infinite}}"
+               "@keyframes q{0%,24%,to{transform:none}10%{transform:scale(1.45)}}" + (swap_css(t) if mode == "both" else ""))
+        return svg(W, 112, body, css, title[0])
+    return draw
+
+
+def art_curve():      # a model's error falling as it learns
+    return [(4 + i * 7.4, 6 + 58 * (1 - math.exp(-i / 2.6)), 3.6, i == 9) for i in range(10)] + [(4 + i * 7.4, 68, 1.8, False) for i in range(10)]
+
+
+def art_nodes():      # chatbot blocks joined on a canvas
+    line = lambda a, b, k: [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k, 2, False) for i in range(1, k)]
+    a, b, c, d = (8, 34), (38, 10), (38, 58), (68, 34)
+    return [(*a, 7, False)] + line(a, b, 5) + [(*b, 7, False)] + line(b, d, 5) + line(a, c, 5) + [(*c, 7, False)] + line(c, d, 5) + [(*d, 8, True)]
+
+
+def art_route():      # a walk to a pin
+    pts = [(4, 68), (14, 66), (24, 62), (31, 54), (33, 44), (38, 35), (48, 31), (58, 28)]
+    pin = [(66, 20), (58, 12), (74, 12), (60, 3), (72, 3), (66, -1)]
+    return [(*p, 3.4, False) for p in pts] + [(*p, 4, True) for p in pin]
+
+
+def art_branch():     # one line of history, with the AI's part marked
+    return [(10, 66 - i * 11, 4, False) for i in range(7)] + [(24, 46, 3, True), (38, 38, 4, True), (38, 27, 4, True), (38, 16, 4, True), (24, 8, 3, True)] + [(56, 38, 2, False), (64, 38, 2, False), (56, 27, 2, False), (64, 27, 2, False), (72, 27, 2, False), (56, 16, 2, False), (64, 16, 2, False)]
+
+
+def ledger(rows, tall=92):
+    """Rows led by a figure in dots. Each row is (figure, title, English, Tamil)."""
+    def draw(theme, mode):
+        t = THEMES[theme]
+        h = tall * len(rows) + 12
+        body, k = f'<rect width="{W}" height="{h}" rx="18" fill="{t["wash"]}"/>', 0
+        for i, (fig, title, en, ta) in enumerate(rows):
+            y = 6 + i * tall
+            if fig == "star":
+                spokes = [(30 if v % 2 == 0 else 13.5, math.pi * (v / 5 - .5)) for v in range(10)]
+                glyphs = [[[(52 + r * math.cos(a), 42 + r * math.sin(a)) for r, a in spokes]]]
+            else:
+                size = min(60, 60 * 82 / shape(fig, "poster", 60)[1])
+                glyphs = shape(fig, "poster", size, 52, 40 + size * .35, "middle")[2]
+            columns = {}
+            for x, yy, edge in halftone(raster(glyphs, 104, 80), 104, 80, 2.7):
+                columns.setdefault((int(x / 13), "e" if edge else "f"), []).append(f"M{n(x + 8)} {n(yy + y + 5)}h0")
+            for (col, cls), dots in sorted(columns.items()):
+                body += f'<path class="{cls}" style="--t:{i * .5 + col * .1:.2f}s" d="{"".join(dots)}"/>'
+            body += bi(t, mode, *title, 112, y + 42, 18, t["ink"], "display", room=270) if isinstance(title, tuple) else text(title, 112, y + 42, 18, t["ink"])
+            body += bi(t, mode, en, ta, 112, y + 65, 14, t["muted"], "body", room=270)
+        css = "".join(f".{c}{{stroke:{t[a]};stroke-width:2.4;stroke-linecap:round;animation:{c} 8s ease-in-out var(--t) infinite}}@keyframes {c}{{0%,20%,45%,to{{stroke:{t[a]}}}28%,34%{{stroke:{t['hot_' + a]}}}}}"
+                      for c, a in (("e", "edge"), ("f", "fill")))
+        return svg(W, h, body, css + (swap_css(t) if mode == "both" else ""), "")
+    return draw
+
+
+def jungcode(theme, mode):
     """A real bubble sort: every move below comes from running the algorithm."""
     t = THEMES[theme]
-    w, h, step = 840, 300, .55
+    w, h, step = 840, 356, .55
     vals = [64, 34, 25, 12, 22, 11, 90]
     order, frames, passes = list(range(7)), [], 0
     frames.append((None, 0, list(order)))
@@ -195,10 +302,11 @@ def jungcode(theme):
     for i, line in enumerate(code):
         body = line.lstrip()
         art += text(body, 32 + (len(line) - len(body)) * 10.2, y0 + i * lh, 17, t["ink"], "mono")
-    return svg(w, h, art, css, "jungCode")
+    art += bi(t, mode, "jungCode: watch your code run, line by line", "jungCode: உங்கள் code வரி வரியாக ஓடுவதைப் பாருங்கள்", 32, 322, 25, t["ink"], "display", room=776)
+    return svg(w, h, art, css + (swap_css(t) if mode == "both" else ""), "jungCode")
 
 
-def plancraft(theme):
+def plancraft(theme, mode):
     """A flat plan whose walls lift into 3D."""
     t = THEMES[theme]
     cols, rows, lv = 19, 13, 6
@@ -220,13 +328,14 @@ def plancraft(theme):
                 col = t["soft"] if not is_wall else t["edge"] if z < lv - 1 else t["fill"]
                 dots.append((i + j, z, f'<circle r="{4.3 if is_wall else 2.3}" fill="{col}" style="--a:translate({n(a[0])}px,{n(a[1])}px);'
                              f'--b:translate({n(b[0])}px,{n(b[1])}px);--t:{(i + j) * .02:.2f}s"/>'))
-    art = "".join(d for _, _, d in sorted(dots, key=lambda d: d[:2]))
-    css = ("circle{transform:var(--b);animation:m 11s cubic-bezier(.6,0,.2,1) var(--t) infinite both}"
+    art = '<g class="d">' + "".join(d for _, _, d in sorted(dots, key=lambda d: d[:2])) + "</g>"
+    css = (".d circle{transform:var(--b);animation:m 11s cubic-bezier(.6,0,.2,1) var(--t) infinite both}"
            "@keyframes m{0%,14%{transform:var(--a)}34%,84%{transform:var(--b)}98%,to{transform:var(--a)}}")
-    return panel(t, "PlanCraft3D", ["Upload a floor plan image and get a 3D", "model you can edit in the browser."], art, css)
+    return panel(t, mode, ("PlanCraft3D", "PlanCraft3D"), (["Upload a floor plan image and get a 3D", "model you can edit in the browser."],
+                 ["வீட்டு வரைபடத்தைப் பதிவேற்றுங்கள்,", "திருத்தக்கூடிய 3D மாதிரி கிடைக்கும்."]), art, css)
 
 
-def aura(theme):
+def aura(theme, mode):
     """One reply, three ways of writing it."""
     t = THEMES[theme]
     says = [("I'm here with you", "body", 16), ("Naan unnoda irukken", "body", 16), ("நான் உன்னோட இருக்கேன்", "tamil", 18)]
@@ -247,10 +356,11 @@ def aura(theme):
         css += (f".w{i}{{animation:w{i} {T}s linear infinite}}@keyframes w{i}{{0%,{a}%{{opacity:0}}{a + 1}%,{a + 10}%{{opacity:1}}{a + 11}%,to{{opacity:0}}}}"
                 f".s{i}{{transform-origin:24px {y + bh}px;animation:s{i} {T}s cubic-bezier(.2,.9,.3,1.2) infinite}}"
                 f"@keyframes s{i}{{0%,{a + 11}%{{opacity:0;transform:scale(.7)}}{a + 14}%,95%{{opacity:1;transform:none}}99%,to{{opacity:0;transform:none}}}}")
-    return panel(t, "Aura", ["An emotional companion that answers in", "English, Tanglish and Tamil."], art, css, hot=True)
+    return panel(t, mode, ("Aura", "Aura"), (["An emotional companion that answers in", "English, Tanglish and Tamil."],
+                 ["ஆங்கிலம், Tanglish, தமிழ் மூன்றிலும்", "ஆறுதலாகப் பேசும் துணை."]), art, css, hot=True)
 
 
-def retina(theme):
+def retina(theme, mode):
     """A fundus image in dots, with the heatmap finding the lesion."""
     t = THEMES[theme]
     cx, cy, R, p = 200, 121, 100, 8.4
@@ -280,16 +390,17 @@ def retina(theme):
                 cool.append(f'<circle cx="{n(x)}" cy="{n(y)}" r="{size}" fill="{col}"/>')
     css = (".h{animation:h 9s ease-in-out var(--t) infinite both}"
            "@keyframes h{0%,18%{opacity:0;transform:scale(.2)}28%,80%{opacity:1;transform:none}90%,to{opacity:0;transform:scale(.2)}}")
-    return panel(t, "Retinoblastoma detection", ["Screens retinal images for a childhood eye", "cancer and shows where the model looked."], "".join(cool + warm), css)
+    return panel(t, mode, ("Retinoblastoma detection", "கண் புற்றுநோய் கண்டறிதல்"), (["Screens retinal images for a childhood eye", "cancer and shows where the model looked."],
+                 ["குழந்தைகளின் விழித்திரைப் படங்களை ஆராய்ந்து,", "AI எங்கே கவனித்தது என்பதையும் காட்டும்."]), "".join(cool + warm), css)
 
 
-def spoof(theme):
+def spoof(theme, mode):
     """Two matching faces. The scan passes both; only one is a person."""
     t = THEMES[theme]
     p = 6.1
 
     def face(ox, fake):
-        out = []
+        out, lit = [], {}
         for r in range(36):
             for c in range(30):
                 x, y = -90 + (c + .5 * (r % 2)) * p, -90 + r * p * .866
@@ -307,37 +418,117 @@ def spoof(theme):
                 size = 2.9 if strong else 2.3
                 dot = f'<circle cx="{n(ox + x)}" cy="{n(112 + y)}" r="{size}" fill="{t["edge" if strong else "fill"]}"/>'
                 if fake:
-                    dot += (f'<circle class="h" style="--t:{(y + 82) * .009:.2f}s" cx="{n(ox + x)}" cy="{n(112 + y)}" '
-                            f'r="{size + .25:.2f}" fill="{t["hot_edge" if strong else "hot_fill"]}"/>')
+                    lit.setdefault(y, []).append(f'<circle cx="{n(ox + x)}" cy="{n(112 + y)}" r="{size + .25:.2f}" fill="{t["hot_edge" if strong else "hot_fill"]}"/>')
                 out.append(dot)
+        for y, dots in lit.items():
+            out.append(f'<g class="h" style="--t:{(y + 82) * .009:.2f}s">{"".join(dots)}</g>')
         return "".join(out)
 
     art = face(108, False) + face(292, True)
     art += f'<rect class="b" x="34" y="24" width="332" height="3" rx="1.5" fill="{t["ink"]}"/>'
-    art += '<g class="v">' + text("Real person", 108, 220, 15, t["edge"], "display", "middle") + text("Replayed video", 292, 220, 15, t["hot_edge"], "display", "middle") + "</g>"
+    art += '<g class="v">' + bi(t, mode, "Real person", "உண்மையான நபர்", 108, 220, 15, t["edge"], "display", anchor="middle") + bi(t, mode, "Replayed video", "திரை வீடியோ", 292, 220, 15, t["hot_edge"], "display", anchor="middle") + "</g>"
     css = (".h{animation:h 8s linear var(--t) infinite both}@keyframes h{0%,12%{opacity:0}14%,88%{opacity:1}96%,to{opacity:0}}"
            ".b{opacity:0;animation:b 8s linear infinite}@keyframes b{0%,10%{opacity:0;transform:none}12%{opacity:1;transform:translateY(4px)}30%{opacity:1;transform:translateY(172px)}32%,to{opacity:0;transform:translateY(176px)}}"
            ".v{animation:v 8s linear infinite}@keyframes v{0%,31%{opacity:0}35%,90%{opacity:1}96%,to{opacity:0}}")
-    return panel(t, "Three-stage anti-spoofing", ["Tells a live face from a printed photo or", "a video replayed on a screen."], art, css)
+    return panel(t, mode, ("Three-stage anti-spoofing", "மூன்று நிலை முகச் சோதனை"), (["Tells a live face from a printed photo or", "a video replayed on a screen."],
+                 ["உண்மையான முகமா, அச்சிட்ட படமா, திரையில்", "ஓடும் வீடியோவா என்று கண்டுபிடிக்கும்."]), art, css)
 
 
+G = "https://github.com/manosakthi3112/"
+MINE = "manosakthi3112/manosakthi3112"
+PAGES = {"both": ("README.md", "https://github.com/manosakthi3112"),
+         "en": ("README.en.md", G + "manosakthi3112/blob/main/README.en.md"),
+         "ta": ("README.ta.md", G + "manosakthi3112/blob/main/README.ta.md")}
+
+# name: (drawing, link, alt text in English, alt text in Tamil)
 PIECES = {
-    "hero": hero,
-    "btn-portfolio": button("portfolio", "Portfolio", True),
-    "btn-resume": button("resume", "Résumé"),
-    "btn-linkedin": button("linkedin", "LinkedIn"),
-    "btn-email": button("email", "Email me"),
-    "btn-leetcode": button("leetcode", "LeetCode"),
-    "work-jungcode": jungcode,
-    "work-plancraft": plancraft,
-    "work-aura": aura,
-    "work-retina": retina,
-    "work-spoof": spoof,
+    "hero": (hero, None, "Manosakthi Thiyagarajan", "மனோசக்தி தியாகராஜன்"),
+    "lang-both": (switch("English + தமிழ்", "tamil", "both"), PAGES["both"][1], "Both languages", "இரண்டு மொழிகளும்"),
+    "lang-en": (switch("English", "display", "en"), PAGES["en"][1], "Read in English", "ஆங்கிலத்தில் படிக்க"),
+    "lang-ta": (switch("தமிழ்", "tamil", "ta"), PAGES["ta"][1], "Read in Tamil", "தமிழில் படிக்க"),
+    "intro": (intro, None, "I build AI that reads medical scans, catches fake faces and talks back in Tamil. AI engineer from Pollachi and founder of Junglans Solutions. Open to AI and ML roles.",
+              "மருத்துவப் படங்களைப் படிக்கும், போலி முகங்களைக் கண்டுபிடிக்கும், தமிழில் பேசும் AI உருவாக்குகிறேன். பொள்ளாச்சியைச் சேர்ந்த AI பொறியாளர், Junglans Solutions நிறுவனர்."),
+    "btn-portfolio": (button("portfolio", "Portfolio", "என் தளம்", True), "https://manosakthi3112.github.io", "Portfolio", "என் தளம்"),
+    "btn-resume": (button("resume", "Résumé", "சுயவிவரம்"), G + "manosakthi3112/blob/main/Mano_one_page.pdf", "Résumé", "சுயவிவரம்"),
+    "btn-linkedin": (button("linkedin", "LinkedIn", "LinkedIn"), "https://www.linkedin.com/in/manosakthi-thiyagarajan-5141a51b4", "LinkedIn", "LinkedIn"),
+    "btn-leetcode": (button("leetcode", "LeetCode", "LeetCode"), "https://leetcode.com/u/manot6114", "LeetCode", "LeetCode"),
+    "btn-junglans": (button("portfolio", "Junglans", "Junglans"), "https://www.junglans.in", "Junglans Solutions", "Junglans Solutions"),
+    "head-try": (heading("Try these", "முயன்று பாருங்கள்"), None, "Try these", "முயன்று பாருங்கள்"),
+    "work-jungcode": (jungcode, "https://jungcode.junglans.in", "jungCode: watch your code run, line by line", "jungCode: உங்கள் code வரி வரியாக ஓடுவதைப் பாருங்கள்"),
+    "tile-jungvis": (tile("Watch ML models learn", "ML மாடல்கள் கற்பதைப் பாருங்கள்", ("JungVis", "JungVis"), art_curve), "https://jungvis.junglans.in", "JungVis: watch machine learning models learn", "JungVis: ML மாடல்கள் கற்பதைப் பாருங்கள்"),
+    "tile-forge": (tile("Design a chatbot on a canvas", "உங்கள் chatbot-ஐ வடிவமையுங்கள்", ("JunglansForge", "JunglansForge"), art_nodes), "https://jungforge.junglans.in", "JunglansForge: design a chatbot on a canvas", "JunglansForge: உங்கள் chatbot-ஐ வடிவமையுங்கள்"),
+    "tile-ar": (tile("Follow a route through your camera", "கேமரா வழியே பாதையைப் பாருங்கள்", ("AR directions", "AR வழிகாட்டி"), art_route), "https://location-markerless.vercel.app", "AR directions: follow a route through your camera", "AR வழிகாட்டி: கேமரா வழியே பாதையைப் பாருங்கள்"),
+    "tile-jung": (tile("See which code AI wrote, and why", "AI எழுதிய code எது என்று பாருங்கள்", ("pip install jung", "pip install jung"), art_branch), "https://pypi.org/project/jung/", "pip install jung: see which code AI wrote, and why", "pip install jung: AI எழுதிய code எது என்று பாருங்கள்"),
+    "head-work": (heading("My work", "என் படைப்புகள்"), None, "My work", "என் படைப்புகள்"),
+    "work-plancraft": (plancraft, G + "floor_plan", "PlanCraft3D: upload a floor plan image and get a 3D model you can edit", "PlanCraft3D: வீட்டு வரைபடத்திலிருந்து 3D மாதிரி"),
+    "work-aura": (aura, G + "Emotional", "Aura: an emotional companion that answers in English, Tanglish and Tamil", "Aura: ஆறுதலாகப் பேசும் துணை"),
+    "work-retina": (retina, G + "RETINOBLASTAMA-DETECTION-USING-DEEP-LEARNING", "Retinoblastoma detection: screens retinal images for a childhood eye cancer", "கண் புற்றுநோய் கண்டறிதல்"),
+    "work-spoof": (spoof, G + "Three-Stage-Face-Anti-Spoofing-", "Three-stage anti-spoofing: tells a live face from a photo or replayed video", "மூன்று நிலை முகச் சோதனை"),
+    "head-activity": (heading("Activity", "செயல்பாடு"), None, "Activity", "செயல்பாடு"),
+    "head-awards": (heading("Awards", "விருதுகள்"), None, "Awards", "விருதுகள்"),
+    "awards-a": (ledger([
+        ("20", "Convolve 3.0, Pan-IIT", "Top 20, IIT Guwahati, Dec 2024", "முதல் 20 இடம், IIT Guwahati, 2024"),
+        ("16", "Code Fusion 2.0", "Top 16, UIE Chandigarh, Jan 2025", "முதல் 16 இடம், UIE Chandigarh, 2025"),
+        ("1", ("Paper presentation", "கட்டுரை சமர்ப்பிப்பு"), "First prize, KPR Institute, Nov 2022", "முதல் பரிசு, KPR Institute, 2022"),
+    ]), None, "Top 20 at Convolve 3.0, IIT Guwahati, Dec 2024. Top 16 at Code Fusion 2.0, UIE Chandigarh, Jan 2025. First prize for a paper presentation, KPR Institute, Nov 2022.", "Convolve 3.0 முதல் 20 இடம். Code Fusion 2.0 முதல் 16 இடம். கட்டுரை சமர்ப்பிப்பு முதல் பரிசு."),
+    "awards-b": (ledger([
+        ("star", "YESIST12", "Finalist, IEEE Tunisia Section, Sep 2024", "இறுதிச்சுற்று, IEEE Tunisia, 2024"),
+        ("star", "Prometeo '25", "Finalist, IIT Jodhpur, Jan 2025", "இறுதிச்சுற்று, IIT Jodhpur, 2025"),
+        ("star", "Hackfest 2.0, H! Hacks 2.0", "Finalist, CMR and Anna Univ., Feb 2025", "இறுதிச்சுற்று, CMR, Anna Univ., 2025"),
+    ]), None, "Finalist at YESIST12, IEEE Tunisia Section, Sep 2024. Finalist at Prometeo '25, IIT Jodhpur, Jan 2025. Finalist at Hackfest 2.0, CMR College, and H! Hacks 2.0, Anna University, Feb 2025.", "YESIST12, Prometeo '25, Hackfest 2.0, H! Hacks 2.0 இறுதிச்சுற்று."),
+    "head-experience": (heading("Experience", "அனுபவம்"), None, "Experience", "அனுபவம்"),
+    "exp-a": (ledger([
+        ("'25", ("Robotics and AI intern", "ரோபாட்டிக்ஸ், AI பயிற்சி"), "iHub School of Learning, Coimbatore", "iHub School of Learning, கோவை"),
+        ("'24", ("Machine learning intern", "Machine learning பயிற்சி"), "Live Stream Technologies, Coimbatore", "Live Stream Technologies, கோவை"),
+    ]), None, "Robotics and AI intern, iHub School of Learning, Coimbatore, 2025. Machine learning intern, Live Stream Technologies, Coimbatore, 2024.", "iHub School of Learning, 2025. Live Stream Technologies, 2024."),
+    "exp-b": (ledger([
+        ("'24", ("Data science intern", "Data science பயிற்சி"), "Neha Solutions, Pollachi", "Neha Solutions, பொள்ளாச்சி"),
+        ("8.8", ("B.Tech, AI and Data Science", "B.Tech, AI மற்றும் Data Science"), "GPA out of 10, P.A. College, 2022 to 2026", "GPA (10-க்கு), P.A. College, 2022-2026"),
+    ]), None, "Data science intern, Neha Solutions, Pollachi, 2024. B.Tech in AI and Data Science, P.A. College of Engineering and Technology, 2022 to 2026, GPA 8.8 out of 10.", "Neha Solutions, 2024. B.Tech, AI மற்றும் Data Science, GPA 8.8/10."),
+    "head-hello": (heading("Say hello", "வணக்கம் சொல்லுங்கள்"), None, "Say hello", "வணக்கம் சொல்லுங்கள்"),
+    "email": (email, "mailto:manot6114@gmail.com", "Email manot6114@gmail.com", "manot6114@gmail.com"),
+    "activity": (None, None, "A year of GitHub contributions, and public repositories counted by language", "ஒரு ஆண்டின் GitHub பங்களிப்புகள்"),
 }
+LAYOUT = [("hero", "100%"), (["lang-both", "lang-en", "lang-ta"], None), ("intro", "100%"),
+          (["btn-portfolio", "btn-resume", "btn-linkedin", "btn-leetcode", "btn-junglans"], None),
+          ("head-try", "100%"), ("work-jungcode", "100%"), (["tile-jungvis", "tile-forge", "tile-ar", "tile-jung"], "410"),
+          ("head-work", "100%"), (["work-plancraft", "work-aura", "work-retina", "work-spoof"], "410"),
+          ("head-activity", "100%"), ("activity", "100%"),
+          ("head-awards", "100%"), (["awards-a", "awards-b"], "410"),
+          ("head-experience", "100%"), (["exp-a", "exp-b"], "410"),
+          ("head-hello", "100%"), ("email", "100%")]
+
+
+def readme(mode):
+    raw = f"https://raw.githubusercontent.com/{MINE}/main/assets"
+
+    def item(name, width):
+        _, url, en, ta = PIECES[name]
+        size = f' width="{width}"' if width else ' height="44"'
+        pic = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="{raw}/{name}-{mode}-dark.svg">'
+               f'<img src="{raw}/{name}-{mode}-light.svg" alt="{ta if mode == "ta" else en}"{size}></picture>')
+        return f'<a href="{url}">{pic}</a>' if url else pic
+
+    rows = []
+    for names, width in LAYOUT:
+        rows.append("\n".join(item(v, width) for v in ([names] if isinstance(names, str) else names)))
+        if isinstance(names, str) and names.startswith("head-"):
+            rows[-1] = f"<h2>{rows[-1]}</h2>"
+        else:
+            rows[-1] = f"<p>\n{rows[-1]}\n</p>"
+    (ROOT / PAGES[mode][0]).write_text("<!-- Written by scripts/art.py. Change the words there. -->\n\n" + "\n\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+
+
+def make(name):
+    draw = PIECES[name][0]
+    return [save(name, theme, draw(theme, mode), mode) for theme in THEMES for mode in MODES]
+
 
 if __name__ == "__main__":
-    want = sys.argv[1:] or list(PIECES)
-    for name in want:
-        for theme in THEMES:
-            path = save(name, theme, PIECES[name](theme))
-            print(f"{path.name:32}{path.stat().st_size / 1024:7.1f} KB")
+    from multiprocessing import Pool
+    names = [v for v in (sys.argv[1:] or PIECES) if PIECES[v][0]]
+    with Pool(min(5, len(names))) as pool:
+        for paths in pool.imap_unordered(make, names, chunksize=1):
+            print(f"{paths[0].name:34}{paths[0].stat().st_size / 1024:7.1f} KB")
+    for mode in MODES:
+        readme(mode)
